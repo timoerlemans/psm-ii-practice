@@ -1,0 +1,17 @@
+{
+  "name": "psm-ii-practice",
+  "version": "1.0.0",
+  "description": "Professional Scrum Master II practice exam simulator",
+  "main": "index.js",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "prettier": "^3.8.1"
+  }
+}

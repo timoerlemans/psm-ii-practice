@@ -1,0 +1,563 @@
+[
+  {
+    "id": 1,
+    "category": "Scrum Mastery",
+    "question": "A Scrum Team consistently delivers working Increments each Sprint, but the Product Owner is frustrated because the product is not generating the expected business value. What should the Scrum Master do first?",
+    "type": "single",
+    "options": [
+      "Ask the Development Team to increase their velocity by taking on more work each Sprint.",
+      "Help the Product Owner create transparency around product value and inspect whether the right things are being built.",
+      "Escalate the business value problem to senior management so they can realign the product strategy.",
+      "Restructure Sprint Planning so the team focuses exclusively on the highest-priority backlog items."
+    ],
+    "correct": [1],
+    "explanation": "The Scrum Master serves the Product Owner by helping them understand empirical product planning. When working software is delivered but value isn't created, the root cause is typically a product strategy or prioritization problem — not a team performance problem. The Scrum Master creates transparency and supports the PO in inspecting and adapting the product direction."
+  },
+  {
+    "id": 2,
+    "category": "Scrum Mastery",
+    "question": "Midway through a Sprint, the Product Owner informs the Scrum Master that a critical market change makes the current Sprint Goal obsolete. What is the most appropriate action?",
+    "type": "single",
+    "options": [
+      "Continue the Sprint as planned; the Sprint Goal cannot change once the Sprint has started.",
+      "Ask the Development Team to pivot immediately and start working on the new requirement.",
+      "Facilitate a conversation between the Product Owner and Development Team to assess whether the Sprint should be cancelled.",
+      "Cancel the Sprint yourself as Scrum Master since the Sprint Goal is no longer valid."
+    ],
+    "correct": [2],
+    "explanation": "Only the Product Owner has the authority to cancel a Sprint, and only when the Sprint Goal becomes obsolete. The Scrum Master's role is to facilitate the conversation so the PO and team can inspect the situation and make an informed decision together. The SM does not cancel Sprints unilaterally."
+  },
+  {
+    "id": 3,
+    "category": "Scrum Mastery",
+    "question": "The Scrum Team's Definition of Done is very minimal — it only requires code to compile and pass basic unit tests. As a result, significant rework is needed after each Sprint. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Rewrite the Definition of Done to a higher standard and ask the team to adopt it immediately.",
+      "Raise the issue with management so they can mandate a better Definition of Done.",
+      "Facilitate a conversation with the Scrum Team to inspect the consequences of the current DoD and collaboratively improve it.",
+      "Accept the current DoD since the team owns it and the Scrum Master should not interfere."
+    ],
+    "correct": [2],
+    "explanation": "The Definition of Done is created by the Scrum Team. The Scrum Master does not dictate the DoD, but they have a responsibility to help the team understand its purpose and impact on quality and transparency. Facilitating inspection of consequences and enabling the team to self-improve is the right stance — neither imposing change nor ignoring the problem."
+  },
+  {
+    "id": 4,
+    "category": "Scrum Mastery",
+    "question": "The Scrum Team has consistently missed its Sprint Goals for the past three Sprints. The team blames the Product Owner for setting overly ambitious goals. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Tell the Product Owner to set less ambitious Sprint Goals going forward.",
+      "Ask the team to commit to fewer items during Sprint Planning without changing the Sprint Goal.",
+      "Facilitate a Retrospective focused on why Sprint Goals are being missed and coach the team and PO on collaborative Sprint Goal creation.",
+      "Report the persistent failures to management so they can intervene."
+    ],
+    "correct": [2],
+    "explanation": "Consistently missing Sprint Goals is a systemic problem requiring the whole Scrum Team to inspect and adapt. The Scrum Master coaches both the team and the Product Owner to collaboratively craft realistic, meaningful Sprint Goals during Sprint Planning. Blaming one party or escalating prematurely undermines self-management and avoids addressing root causes."
+  },
+  {
+    "id": 5,
+    "category": "Scrum Mastery",
+    "question": "Two Scrum Teams are working on the same product. Integration between their work consistently causes problems discovered only at the Sprint Review. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Assign a dedicated integration team to handle cross-team dependencies.",
+      "Coach both teams to integrate their work continuously throughout the Sprint rather than at the end.",
+      "Ask management to merge the two teams into one to eliminate integration issues.",
+      "Schedule a weekly integration meeting between the teams to coordinate their work."
+    ],
+    "correct": [1],
+    "explanation": "Integration problems discovered late indicate teams are working in silos and integrating too infrequently. The Scrum Master coaches both teams toward continuous integration practices so that issues are discovered and resolved throughout the Sprint. Adding a dedicated integration team or coordination meetings treats the symptom — continuous integration addresses the root cause."
+  },
+  {
+    "id": 6,
+    "category": "Scrum Mastery",
+    "question": "After a Sprint Review, several stakeholders say they felt the team was just 'showing off completed work' and they did not see how to give useful feedback. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "The stakeholders are insufficiently engaged; the SM should replace them with more committed participants.",
+      "The Sprint Review needed better slide decks and a more polished presentation.",
+      "Coach the team to run Sprint Reviews as collaborative inspect-and-adapt sessions focused on future product direction, not as one-way demonstrations.",
+      "This is normal feedback; Sprint Reviews are primarily for the Scrum Team to demonstrate progress."
+    ],
+    "correct": [2],
+    "explanation": "The Sprint Review is not a demo or status report — it is a collaborative working session to inspect the Increment and adapt the Product Backlog. If stakeholders experience it as a one-way presentation, the event is failing its purpose. The Scrum Master coaches the team to structure Sprint Reviews as collaborative conversations about what to build next."
+  },
+  {
+    "id": 7,
+    "category": "Scrum Mastery",
+    "question": "The Development Team tells the Scrum Master they feel the Sprint Retrospective is a waste of time because nothing ever changes as a result. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Cancel future Retrospectives since the team does not find them valuable.",
+      "Shorten the Retrospective to 30 minutes to reduce the perceived waste.",
+      "Acknowledge the concern, then work with the team to redesign how improvements are tracked and made accountable between Sprints.",
+      "Escalate to the Product Owner so improvement work can be prioritized in the Product Backlog."
+    ],
+    "correct": [2],
+    "explanation": "When Retrospectives feel ineffective, it is usually because action items are not tracked or followed through. The Scrum Master acknowledges the team's frustration and facilitates a conversation about making improvements visible and accountable. Cancelling or shortening the Retrospective removes the team's primary mechanism for continuous improvement."
+  },
+  {
+    "id": 8,
+    "category": "Coaching & Mentoring",
+    "question": "A senior developer frequently dismisses the ideas of other team members during Sprint Planning, saying their approach is wrong. Team morale and psychological safety are declining. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Raise the issue with management and ask them to address the developer's behavior directly.",
+      "Have a private coaching conversation with the developer about the impact of their behavior on team dynamics and psychological safety.",
+      "Publicly confront the developer during the next Sprint Planning to model assertive behavior.",
+      "Restructure Sprint Planning so the senior developer takes on the facilitator role."
+    ],
+    "correct": [1],
+    "explanation": "The Scrum Master coaches individuals as well as the team. A private conversation creates space to surface the impact of the behavior without public embarrassment. This approach respects the individual while addressing the team dynamic. Escalating to management bypasses the coaching relationship and undermines trust."
+  },
+  {
+    "id": 9,
+    "category": "Coaching & Mentoring",
+    "question": "The Scrum Team always waits for the Scrum Master to make decisions, even on topics clearly within the team's own authority. Team members say they trust the Scrum Master's judgment. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Continue making decisions since the team trusts this approach and it keeps things moving efficiently.",
+      "Make decisions for the team but document them so the team can learn the reasoning over time.",
+      "Coach the team toward self-management by gradually withdrawing from decision-making and reflecting decisions back to the team with questions.",
+      "Ask the Product Owner to give the team formal written authority to make their own decisions."
+    ],
+    "correct": [2],
+    "explanation": "A Scrum Master who makes decisions for the team — even when trusted to do so — creates dependency and undermines self-management. The right coaching stance is to build the team's decision-making capability by asking questions, facilitating discussions, and stepping back so the team develops ownership and confidence. Dependency on the SM is an anti-pattern, not a sign of success."
+  },
+  {
+    "id": 10,
+    "category": "Coaching & Mentoring",
+    "question": "The Product Owner frequently attends the Daily Scrum and gives implementation direction to individual developers. The team is increasingly executing PO instructions rather than self-organizing toward the Sprint Goal. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Ban the Product Owner from attending the Daily Scrum.",
+      "Let it continue since the PO has the authority to direct what is built.",
+      "Speak with the Product Owner privately to explain the impact of their behavior and coach them on their role in relation to the team's self-management.",
+      "Ask the Development Team to ignore the PO's directions during the Daily Scrum."
+    ],
+    "correct": [2],
+    "explanation": "The Daily Scrum belongs to the Developers. While the PO may attend, directing implementation undermines self-management and the team's accountability for the Sprint Goal. The Scrum Master coaches the PO in a private, respectful conversation. Banning the PO or asking the team to ignore them creates conflict without addressing the root cause."
+  },
+  {
+    "id": 11,
+    "category": "Coaching & Mentoring",
+    "question": "A team member is resistant to Scrum and openly tells colleagues it is just a management fad. They participate minimally in Scrum events. What is the BEST approach for the Scrum Master?",
+    "type": "single",
+    "options": [
+      "Report the team member to management for disciplinary action.",
+      "Have a one-on-one conversation to understand their concerns, acknowledge their perspective, and explore the underlying cause of the resistance.",
+      "Ignore the behavior since adults should decide for themselves how to engage.",
+      "Ask the team to collectively pressure the team member to participate more actively."
+    ],
+    "correct": [1],
+    "explanation": "Resistance to change often signals underlying concerns that haven't been heard. A Scrum Master acting as a coach seeks first to understand the root cause of resistance. A private, empathetic conversation that acknowledges the team member's perspective creates conditions for genuine engagement rather than forced compliance."
+  },
+  {
+    "id": 12,
+    "category": "Coaching & Mentoring",
+    "question": "A new Scrum Team asks the Scrum Master to tell them exactly what they should do during Sprint Retrospectives. What is the BEST response?",
+    "type": "single",
+    "options": [
+      "Provide a detailed agenda and personally facilitate every Retrospective for the team.",
+      "Tell the team Retrospectives are self-organizing and they must figure it out themselves.",
+      "Offer a few formats the team can choose from, explain the purpose of each, and invite the team to experiment and adapt based on what works for them.",
+      "Explain that the Scrum Guide does not prescribe a Retrospective format, so there is nothing to teach."
+    ],
+    "correct": [2],
+    "explanation": "A Scrum Master acts as teacher and coach, not just a permanent facilitator. Offering options and explaining purpose gives the team knowledge to make informed choices while preserving their ownership. This balances the team's immediate need for guidance with the longer-term goal of team self-sufficiency in running their own events."
+  },
+  {
+    "id": 13,
+    "category": "Coaching & Mentoring",
+    "question": "One team member dominates every Sprint Retrospective, speaking first and at length on every topic. Other team members have stopped volunteering opinions. What facilitation approach should the Scrum Master use?",
+    "type": "single",
+    "options": [
+      "Tell the dominant team member to be quiet and let others speak first.",
+      "Remove the dominant team member from the Retrospective so others can engage freely.",
+      "Use facilitation techniques such as silent writing, round-robins, or small-group discussions to create space for all voices.",
+      "Switch to written-only Retrospectives to prevent anyone from dominating the conversation."
+    ],
+    "correct": [2],
+    "explanation": "Effective facilitation creates conditions where all voices are heard. Techniques like silent brainstorming, round-robins, and working in pairs prevent any single voice from dominating without creating interpersonal conflict or exclusion. The Scrum Master adjusts their facilitation approach constructively rather than singling out or excluding individuals."
+  },
+  {
+    "id": 14,
+    "category": "Coaching & Mentoring",
+    "question": "The Scrum Team delivers working software reliably but never discusses technical practices like test automation, refactoring, or continuous integration in Retrospectives. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Mandate pair programming and test-driven development in the next Sprint.",
+      "Raise engineering quality as a topic in a Retrospective and facilitate a conversation about whether current practices support sustainable delivery.",
+      "Leave this to the team since technical practices are not within the Scrum Master's domain.",
+      "Ask management to provide technical training for the team."
+    ],
+    "correct": [1],
+    "explanation": "The Scrum Master promotes sustainable development practices and helps the team reflect on all factors affecting their effectiveness — including engineering quality. Introducing the topic in a Retrospective invites the team to own the conversation rather than having practices imposed on them. Ignoring technical sustainability is not within the spirit of the Scrum Master's accountability."
+  },
+  {
+    "id": 15,
+    "category": "Facilitation",
+    "question": "Sprint Retrospectives consistently end without actionable improvement items. The team identifies problems but the conversation never leads to specific actions. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Accept this as normal; not every Retrospective needs to produce action items.",
+      "Write the improvement items yourself after the Retrospective and present them to the team.",
+      "Introduce facilitation techniques that guide the conversation from problem identification through root cause analysis to concrete, time-boxed experiments.",
+      "Shorten the discussion phase and spend the majority of time on action planning."
+    ],
+    "correct": [2],
+    "explanation": "The Scrum Master is responsible for ensuring the Retrospective is effective. When teams identify problems but not solutions, the facilitation needs to guide them through root cause analysis (e.g., 5 Whys, fishbone diagrams) and toward specific experiments. Writing improvement items for the team bypasses team ownership; cutting discussion time prevents proper analysis."
+  },
+  {
+    "id": 16,
+    "category": "Facilitation",
+    "question": "The Daily Scrum has become a status report to the Scrum Master. Each developer answers three questions directed at the SM rather than planning their collaboration. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Continue facilitating the Daily Scrum since information is being shared effectively.",
+      "Stop attending the Daily Scrum immediately so developers are forced to talk to each other.",
+      "Coach the Developers on the purpose of the Daily Scrum and facilitate a discussion about how to redesign it to better serve their collaboration needs.",
+      "Replace the three-question format with a physical Kanban board to improve visualization."
+    ],
+    "correct": [2],
+    "explanation": "The Daily Scrum belongs to the Developers and should serve their coordination needs, not report status to the Scrum Master. Simply leaving the room doesn't address the root cause — the team's misunderstanding of the event's purpose. Coaching the Developers and facilitating their own redesign builds genuine ownership and understanding."
+  },
+  {
+    "id": 17,
+    "category": "Facilitation",
+    "question": "Sprint Planning consistently exceeds its timebox because the team engages in lengthy technical debates about implementation before agreeing on what to build. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Enforce the timebox strictly by ending Sprint Planning when time runs out, even if the plan is incomplete.",
+      "Extend the Sprint Planning timebox each Sprint until the team naturally becomes more efficient.",
+      "Facilitate Sprint Planning in two distinct parts: first align on what to build and the Sprint Goal, then plan implementation — with timeboxing within each part.",
+      "Ask the Product Owner to pre-select the Sprint Backlog items before Sprint Planning to eliminate debate."
+    ],
+    "correct": [2],
+    "explanation": "Sprint Planning has two distinct purposes: aligning on what to build (Sprint Goal and backlog selection) and planning how to build it. When teams jump into implementation debates before agreeing on the 'what', the event loses focus. Structuring Sprint Planning in two explicit parts with internal timeboxes helps teams work efficiently without cutting discussion short."
+  },
+  {
+    "id": 18,
+    "category": "Facilitation",
+    "question": "During a Sprint Retrospective, two team members get into a heated argument about a technical decision and the conflict becomes personal. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Let the conflict resolve itself; teams must learn to manage their own interpersonal dynamics.",
+      "End the Retrospective early to prevent further escalation.",
+      "Acknowledge the tension, redirect the conversation to observable facts and impacts, and help both parties feel heard before moving forward.",
+      "Remove both team members from the Retrospective and continue with the rest of the team."
+    ],
+    "correct": [2],
+    "explanation": "Conflict in Retrospectives often surfaces real issues. The Scrum Master creates psychological safety and facilitates productive conflict. Acknowledging tension validates emotion while redirecting to observable facts depersonalizes the conflict. Ending the event or removing participants abandons the opportunity for genuine resolution and damages team trust."
+  },
+  {
+    "id": 19,
+    "category": "Facilitation",
+    "question": "Stakeholders rarely give substantive feedback during Sprint Reviews, saying they are too busy to engage deeply. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Accept reduced stakeholder engagement as an inevitable fact of organizational life.",
+      "Ask management to mandate active stakeholder participation at Sprint Reviews.",
+      "Work with the Product Owner and team to redesign the Sprint Review to focus on decisions stakeholders need to make, making their role explicit and valuable.",
+      "Move Sprint Reviews to stakeholders' preferred times and locations to improve attendance."
+    ],
+    "correct": [2],
+    "explanation": "Passive stakeholder engagement is often a format problem. If the Sprint Review is structured as a demo, stakeholders have little reason to engage actively. Redesigning the event to focus on product decisions that require stakeholder input — and making their role explicit — turns it into a collaborative session. This creates genuine pull for engagement rather than mandated attendance."
+  },
+  {
+    "id": 20,
+    "category": "Facilitation",
+    "question": "The team cannot reach consensus during Sprint Planning on which backlog items to include. The discussion keeps going in circles without converging. What facilitation technique should the Scrum Master use?",
+    "type": "single",
+    "options": [
+      "Ask the Product Owner to make the final decision on Sprint Backlog content.",
+      "Use a fist-to-five voting technique or dot voting to surface the team's actual preferences and build toward consensus.",
+      "Break the deadlock by casting a deciding vote as Scrum Master.",
+      "Extend Sprint Planning indefinitely until the team naturally reaches consensus."
+    ],
+    "correct": [1],
+    "explanation": "When teams go in circles without converging, structured facilitation techniques help surface individual preferences and find common ground. Fist-to-five or dot voting makes implicit preferences visible and creates a focused starting point for discussion. The Scrum Master facilitates the team toward a decision rather than making it for them."
+  },
+  {
+    "id": 21,
+    "category": "Facilitation",
+    "question": "The Scrum Team produces improvement items in every Retrospective but rarely implements them. What should the Scrum Master facilitate at the start of the next Retrospective?",
+    "type": "single",
+    "options": [
+      "Begin with new problems identified since the last Retrospective.",
+      "Start by reviewing the improvement items from the previous Retrospective — what was done, what wasn't, and why.",
+      "Skip this Retrospective and ask the team to implement all previous improvement items first.",
+      "Invite management to attend and hold the team accountable for their improvement commitments."
+    ],
+    "correct": [1],
+    "explanation": "A Retrospective that doesn't review previous improvement items misses the inspect-and-adapt cycle. Starting with a review of prior commitments creates accountability and reveals systemic impediments. If items consistently aren't implemented, that pattern itself is the most important problem to address — it may indicate items are too large, not meaningful enough, or there is no Sprint capacity for improvement work."
+  },
+  {
+    "id": 22,
+    "category": "Servant Leadership",
+    "question": "The Scrum Master's manager asks them to provide daily status reports on what each individual developer worked on and their progress. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Provide the reports since they come from a legitimate authority figure.",
+      "Refuse to provide the reports and tell management this violates Scrum principles.",
+      "Explain to management that individual tracking undermines self-management, offer transparent alternatives (such as Sprint progress on the Sprint Backlog), and work to change this expectation.",
+      "Ask the Development Team to submit daily reports directly to management."
+    ],
+    "correct": [2],
+    "explanation": "The Scrum Master serves the organization by helping it understand practices that impede empiricism. Individual tracking creates micromanagement and undermines self-organization. Rather than refusing outright or complying, the Scrum Master engages management with empathy, explains the impact, and offers alternatives that satisfy the underlying need for transparency without destroying team autonomy."
+  },
+  {
+    "id": 23,
+    "category": "Servant Leadership",
+    "question": "The organization requires all team members to report daily tasks to their functional managers, separate from the Scrum Team structure. This creates confusion and divided priorities. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Accept this as an organizational constraint the Scrum Team must work around.",
+      "Ask team members to stop reporting to their functional managers.",
+      "Identify this as an organizational impediment and work with leaders to create transparency about how dual reporting undermines team effectiveness, while facilitating structural solutions.",
+      "Escalate immediately to the CEO to force rapid resolution."
+    ],
+    "correct": [2],
+    "explanation": "Organizational impediments outside the team's control require the Scrum Master to operate at an organizational level — building relationships with leaders, creating transparency about impact, and guiding the organization toward structural changes that support Scrum Teams. The Scrum Master is a change agent, not just a team facilitator. Skipping intermediate leadership and escalating to the CEO is counterproductive."
+  },
+  {
+    "id": 24,
+    "category": "Servant Leadership",
+    "question": "The Scrum Team decides to stop holding a formal Daily Scrum, saying they communicate constantly on Slack and the event is redundant. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Support the team's decision since they are self-organizing and know their communication needs best.",
+      "Insist the team holds the Daily Scrum by reminding them it is a required Scrum event.",
+      "Facilitate a conversation to help the team understand the Daily Scrum's specific purpose and honestly assess whether their current communication truly fulfills it, while being clear this is a prescribed event.",
+      "Report the team's non-compliance with Scrum to management."
+    ],
+    "correct": [2],
+    "explanation": "The Daily Scrum is a prescribed Scrum event — not optional. However, the Scrum Master ensures Scrum is followed through coaching and education, not by mandate alone. Facilitating a conversation about whether ad-hoc communication truly replaces the Daily Scrum's purpose — inspecting progress toward the Sprint Goal and adapting the plan — helps the team understand and own the event rather than resenting it."
+  },
+  {
+    "id": 25,
+    "category": "Servant Leadership",
+    "question": "A developer comes to the Scrum Master with a personal complaint about a colleague that is negatively affecting their work. The Scrum Master is not an HR professional. What should they do?",
+    "type": "single",
+    "options": [
+      "Tell the developer this is outside the Scrum Master's scope and they must handle it themselves.",
+      "Mediate the conflict directly and determine who is right and who is wrong.",
+      "Listen actively, acknowledge the impact on the developer, help them think through their options, and connect them with appropriate organizational support if needed.",
+      "Immediately inform HR and management about the situation without the developer's knowledge."
+    ],
+    "correct": [2],
+    "explanation": "The Scrum Master creates psychological safety and supports team members as individuals. Listening, acknowledging, and helping someone think through options is a coaching stance that empowers the individual. Dismissing the concern destroys trust; escalating without consent betrays the relationship. Connecting to specialist support (HR, mediation) is appropriate when the situation requires it."
+  },
+  {
+    "id": 26,
+    "category": "Servant Leadership",
+    "question": "The Scrum Team has identified an organizational impediment that has gone unresolved for three Sprints. The Scrum Master has raised it in Retrospectives each Sprint but nothing changes. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Accept that some impediments cannot be resolved and stop raising it.",
+      "Escalate to management using a clear, data-driven explanation of how the impediment impacts delivery and what specifically is needed to resolve it.",
+      "Ask the team to permanently work around the impediment.",
+      "Continue raising the impediment in each Retrospective, hoping something will eventually change."
+    ],
+    "correct": [1],
+    "explanation": "Organizational impediments often require intervention at a level above the team. After repeated failed attempts through normal channels, the Scrum Master escalates with clear, factual data on business impact — framed in terms that resonate with leadership. Accepting the impediment passively or repeating the same escalation without result is not effective servant leadership."
+  },
+  {
+    "id": 27,
+    "category": "Servant Leadership",
+    "question": "The Scrum Team makes a decision that the Scrum Master personally disagrees with, but which is clearly within the team's authority. What is the BEST stance for the Scrum Master?",
+    "type": "single",
+    "options": [
+      "Override the team's decision since the Scrum Master is ultimately accountable for team performance.",
+      "Voice the disagreement transparently and then support the team's decision, trusting their self-management.",
+      "Stay silent about the disagreement and look for opportunities to reverse the decision later.",
+      "Inform management of the decision so they can intervene if they see fit."
+    ],
+    "correct": [1],
+    "explanation": "Servant leadership means supporting the team's autonomy in areas within their authority, even when personally disagreeing. A Scrum Master can voice their perspective — transparency is a Scrum value — but ultimately respects and supports the team's right to make decisions about their own work. Overriding or undermining the decision erodes trust and self-management; silent disagreement is dishonest."
+  },
+  {
+    "id": 28,
+    "category": "Organizational Agility",
+    "question": "The organization decides to implement a large-scale Agile framework across all teams. The Scrum Master believes the teams are not ready for this level of structure. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Refuse to participate in the implementation since it conflicts with pure Scrum.",
+      "Comply fully and abandon current Scrum practices to align with the new framework.",
+      "Engage constructively with the initiative, share evidence-based observations about team readiness, and help the organization understand what foundational Scrum capabilities are needed for scaling to work.",
+      "Ask the teams to vote on whether to adopt the new framework."
+    ],
+    "correct": [2],
+    "explanation": "The Scrum Master serves the organization by helping it make informed decisions about agile practices. Constructive engagement — sharing observations about readiness rather than resisting or blindly complying — is the appropriate stance. Scaling frameworks work best when foundational Scrum is solid; the SM helps the organization see this and prepares teams appropriately."
+  },
+  {
+    "id": 29,
+    "category": "Organizational Agility",
+    "question": "Multiple Scrum Teams share a single Product Backlog for the same product. They frequently encounter integration conflicts and unclear ownership of product areas. What is the BEST approach?",
+    "type": "single",
+    "options": [
+      "Give each team their own Product Backlog to eliminate the need for coordination.",
+      "Appoint the Scrum Masters as cross-team integration coordinators.",
+      "Introduce cross-team coordination events and coach all teams on continuous integration practices that reduce end-of-Sprint surprises.",
+      "Create a dedicated integration team responsible for merging all team work at Sprint end."
+    ],
+    "correct": [2],
+    "explanation": "Multiple teams on one product benefit from explicit coordination structures — events like Nexus Sprint Planning, Scrum of Scrums, or integrated Retrospectives create touchpoints for identifying and resolving dependencies. Coaching toward continuous integration reduces accumulated integration debt. Separate backlogs fragment product ownership; dedicated integration teams create a handoff anti-pattern."
+  },
+  {
+    "id": 30,
+    "category": "Organizational Agility",
+    "question": "The organization's HR system rewards individual performance and specialist expertise, which conflicts with the Scrum Team model of collective accountability and cross-functionality. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Accept this as an organizational constraint entirely outside Scrum's scope.",
+      "Ask team members to ignore the HR performance system when thinking about their work.",
+      "Work with organizational leaders to create transparency about how the current HR system affects team effectiveness, and advocate for evaluation models that reward team outcomes and collaboration.",
+      "Create a shadow performance system internally for the Scrum Team."
+    ],
+    "correct": [2],
+    "explanation": "Organizational systems that incentivize individual performance and specialization create structural friction against self-managing, cross-functional teams. The Scrum Master serves the organization by helping leaders understand this systemic conflict and working toward alignment. This is an organizational change conversation requiring courage and patience — it cannot be fixed at the team level alone."
+  },
+  {
+    "id": 31,
+    "category": "Organizational Agility",
+    "question": "A functional manager directly assigns urgent work to developers on a Scrum Team, bypassing the Product Backlog. This causes context switching and confusion about priorities. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Tell the developers to refuse all work not coming through the Product Backlog.",
+      "Accept this as normal in organizations with multiple stakeholders.",
+      "Speak with the manager to explain how direct task assignment affects the team's ability to meet Sprint Goals, and work to route all work through the Product Owner and Product Backlog.",
+      "Ask the Product Owner to validate each manager-assigned task after the fact."
+    ],
+    "correct": [2],
+    "explanation": "Work entering the team outside the Product Backlog undermines transparency and the Product Owner's ability to manage value. The Scrum Master engages the manager with empathy — understanding their urgent need — while explaining the impact and working toward a process where all work flows through the Product Backlog. This is an organizational change conversation requiring relationship and clarity."
+  },
+  {
+    "id": 32,
+    "category": "Organizational Agility",
+    "question": "The rest of the organization operates in a traditional project management model with fixed scope and annual planning cycles. The Scrum Team finds it increasingly difficult to work empirically. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Adapt the Scrum Team's approach to match the organization's planning model to reduce friction.",
+      "Isolate the Scrum Team from the rest of the organization to protect their empirical way of working.",
+      "Help the Scrum Team navigate organizational constraints in the short term while educating leaders on empirical approaches and building bridges between the two ways of working.",
+      "Ask management to switch the entire organization to Scrum immediately."
+    ],
+    "correct": [2],
+    "explanation": "The Scrum Master operates at both team and organizational levels. Short-term: help the team work within constraints. Long-term: help organizational leaders understand the value of empiricism. Full isolation prevents the organizational change needed for Scrum to thrive. Immediate wholesale transformation is unrealistic. Incremental organizational change through education and example is the pragmatic path."
+  },
+  {
+    "id": 33,
+    "category": "Organizational Agility",
+    "question": "The organization has structured teams around technical components (front-end, back-end, database) rather than product features. Every user story requires work across multiple teams, creating long dependency chains. What should the Scrum Master advocate for?",
+    "type": "single",
+    "options": [
+      "Keep the component teams but add an integration coordinator role to manage dependencies between them.",
+      "Advocate for reorganizing into cross-functional, feature-oriented teams that can deliver end-to-end value independently.",
+      "Accept the component team structure and reduce dependencies through more frequent integration meetings.",
+      "Ask the Product Owner to only write stories that fit entirely within a single component team."
+    ],
+    "correct": [1],
+    "explanation": "Component teams create dependency chains that slow value delivery and fragment accountability for outcomes. Cross-functional, feature-oriented teams can take a user need from idea to working software independently, dramatically reducing dependencies and time to market. The Scrum Master advocates for organizational design that enables end-to-end value delivery — a systemic change, not a coordination fix."
+  },
+  {
+    "id": 34,
+    "category": "Organizational Agility",
+    "question": "Which statement BEST describes the Scrum Master's role as an organizational change agent?",
+    "type": "single",
+    "options": [
+      "The Scrum Master is only responsible for the Scrum Team's internal practices; organizational change is management's job.",
+      "The Scrum Master drives change by mandating Scrum adoption across the organization.",
+      "The Scrum Master helps the organization understand Scrum and creates conditions where empiricism and self-management can thrive at all levels.",
+      "The Scrum Master implements whatever organizational changes management requests."
+    ],
+    "correct": [2],
+    "explanation": "The Scrum Guide explicitly states the Scrum Master serves the organization by helping everyone understand Scrum and by working with leaders to establish environments that support Scrum Teams. This positions the SM as a change agent — not a mandate-issuer, not a passive implementer, and not limited to team-level work. Organizational agility requires change beyond the team boundary."
+  },
+  {
+    "id": 35,
+    "category": "Evidence-Based Management",
+    "question": "The organization asks the Scrum Master to prove the team is delivering value. The team tracks velocity (story points per Sprint) but has no other metrics. What should the Scrum Master recommend?",
+    "type": "single",
+    "options": [
+      "Present velocity charts to demonstrate the team is working consistently and productively.",
+      "Introduce outcome-oriented metrics that measure actual value delivered to users, such as user adoption, customer satisfaction, or business impact.",
+      "Ask the team to increase velocity as a proxy for improved value delivery.",
+      "Tell management that value cannot be objectively measured and they should trust the team."
+    ],
+    "correct": [1],
+    "explanation": "Velocity measures output (work done), not outcome (value delivered). Evidence-Based Management (EBM) focuses on measuring actual value: Current Value (customer satisfaction, user adoption, revenue), Unrealized Value (opportunity not yet captured), Time to Market, and Ability to Innovate. Story points are an internal planning tool, not a proxy for value. The Scrum Master helps the organization measure what actually matters."
+  },
+  {
+    "id": 36,
+    "category": "Evidence-Based Management",
+    "question": "In Evidence-Based Management, which Key Value Area measures the value that could potentially be realized if the organization fully met the needs of all potential customers?",
+    "type": "single",
+    "options": [
+      "Current Value (CV)",
+      "Time to Market (T2M)",
+      "Unrealized Value (UV)",
+      "Ability to Innovate (A2I)"
+    ],
+    "correct": [2],
+    "explanation": "Unrealized Value (UV) measures the potential value that could be created by addressing unmet needs — the gap between the current state and the ideal state for all potential customers. It helps organizations decide whether to invest in new capabilities. Current Value measures value delivered today; Time to Market measures delivery speed; Ability to Innovate measures capacity to deliver new value."
+  },
+  {
+    "id": 37,
+    "category": "Evidence-Based Management",
+    "question": "Stakeholders are asking the Scrum Team for a fixed delivery date for a complex new product. The Scrum Master knows requirements will evolve significantly. How should the Scrum Master respond?",
+    "type": "single",
+    "options": [
+      "Provide a fixed date based on the current backlog size divided by team velocity.",
+      "Refuse to give any forecast since Scrum does not support fixed commitments.",
+      "Use empirical data — team throughput, backlog size, and historical trends — to provide a probabilistic forecast, making assumptions and uncertainty explicit.",
+      "Ask the Product Owner to freeze the requirements so a reliable fixed date can be committed to."
+    ],
+    "correct": [2],
+    "explanation": "Empiricism supports transparent forecasting under uncertainty. A probabilistic forecast based on actual throughput data gives stakeholders meaningful information while making assumptions and uncertainty explicit. This is more honest than false certainty (fixed dates based on velocity division) and more helpful than refusing to forecast at all."
+  },
+  {
+    "id": 38,
+    "category": "Evidence-Based Management",
+    "question": "A Scrum Team's Ability to Innovate (A2I) is declining Sprint after Sprint. What is the MOST likely root cause?",
+    "type": "single",
+    "options": [
+      "The team is not conducting Sprint Retrospectives consistently.",
+      "Technical debt and maintenance work are consuming an increasing portion of the team's capacity.",
+      "The Product Owner is not writing sufficiently detailed user stories.",
+      "The team's velocity is too high and they are burning out."
+    ],
+    "correct": [1],
+    "explanation": "Ability to Innovate measures the capacity to deliver new value. When A2I declines over time, the team is typically spending increasing time on maintenance, bug fixes, and technical debt rather than new features. Accumulated technical debt — often the result of insufficient investment in quality and refactoring — is the most common root cause. This signals the need to address engineering sustainability."
+  },
+  {
+    "id": 39,
+    "category": "Evidence-Based Management",
+    "question": "Which statement BEST describes how a Scrum Master should use Evidence-Based Management?",
+    "type": "single",
+    "options": [
+      "Use EBM metrics to hold the team accountable for hitting performance targets each Sprint.",
+      "Report EBM metrics to management as KPIs measuring Scrum Team performance.",
+      "Use EBM to help the organization measure value, inspect progress toward strategic goals, and make informed decisions about where to invest for better outcomes.",
+      "Apply EBM only when stakeholders request evidence of team performance."
+    ],
+    "correct": [2],
+    "explanation": "EBM is an empirical approach to measuring value and improving organizational performance. The Scrum Master uses it to help the organization — not just the team — inspect their current state, identify improvement opportunities, and make investment decisions based on evidence rather than assumptions. It is a strategic tool for organizational learning, not a performance management or accountability system."
+  },
+  {
+    "id": 40,
+    "category": "Evidence-Based Management",
+    "question": "The Product Owner wants to decide whether to invest in a significant new feature area or improve an existing one. Which EBM Key Value Areas are MOST relevant to inform this decision? (Choose two)",
+    "type": "multiple",
+    "selectCount": 2,
+    "options": [
+      "Time to Market (T2M)",
+      "Current Value (CV)",
+      "Unrealized Value (UV)",
+      "Ability to Innovate (A2I)"
+    ],
+    "correct": [1, 2],
+    "explanation": "Current Value (CV) reveals how much value the existing product delivers to users today — relevant when evaluating whether improving an existing feature would meaningfully increase that value. Unrealized Value (UV) reveals what potential value could be captured by investing in a new feature area. Together, CV and UV give the Product Owner an evidence-based picture of where investment would have the greatest impact."
+  }
+]
