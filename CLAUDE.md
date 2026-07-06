@@ -9,7 +9,7 @@ PSM-II (Professional Scrum Master II) practice exam simulator. Scenario-based qu
 ## Architecture
 
 - **`psm-exam.jsx`** — Main React component (default export `PSMExam`), no external dependencies beyond React
-- **`questions.json`** — Question pool (target: 160 questions), loaded at runtime via fetch
+- **`questions.json`** — Question pool (currently 40 questions, target: 160 questions), loaded at runtime via fetch
 - **`index.html`** — Standalone entry point using React/Babel from CDN with SRI hashes; polyfills `window.storage` with localStorage
 
 ### Component Structure
@@ -36,11 +36,14 @@ Categories: Scrum Mastery, Coaching & Mentoring, Facilitation, Servant Leadershi
 
 - `npm run format` — format all files with Prettier
 - `npm run format:check` — check formatting without writing
+- `npm run validate:questions` — validate `questions.json` schema, answer indices, categories, ids, and multi-select metadata
+- `npm run check` — run formatting checks and question validation
 
 ## Development Notes
 
 - When adding questions, add them to `questions.json` following the existing schema. The `correct` array uses 0-based indices into `options`
 - Multi-select questions must include `selectCount` to indicate how many answers the user should choose
+- Run `npm run validate:questions` after editing `questions.json`
 - PSM-II questions are scenario-based: describe a situation and ask for the BEST action the Scrum Master should take
 - When the question pool reaches 80+, update `EXAM_SIZE` from 40 to 80 and update the info cards in `StartScreen`
 - `index.html` uses Babel standalone to transform JSX at runtime — CDN scripts are pinned with SRI hashes

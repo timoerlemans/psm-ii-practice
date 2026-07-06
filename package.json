@@ -5,13 +5,15 @@
   "main": "index.js",
   "scripts": {
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "validate:questions": "node scripts/validate-questions.cjs",
+    "check": "npm run format:check && npm run validate:questions"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "prettier": "^3.8.1"
+    "prettier": "^3.8.4"
   }
 }

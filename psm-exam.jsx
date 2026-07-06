@@ -29,6 +29,14 @@ function formatTime(seconds) {
   return `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
 }
 
+function hasAnswer(answer) {
+  return Array.isArray(answer) && answer.length > 0;
+}
+
+function getAnsweredCount(answers) {
+  return Object.values(answers).filter(hasAnswer).length;
+}
+
 function StartScreen({ onStart }) {
   return (
     <div
@@ -93,7 +101,7 @@ function StartScreen({ onStart }) {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
+            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
             gap: 16,
             marginBottom: 48,
           }}
@@ -179,9 +187,9 @@ function StartScreen({ onStart }) {
           }}
         >
           <span style={{ color: "#fbbf24", fontSize: 13, lineHeight: 1.6 }}>
-            ⚠️ <strong>Note:</strong> PSM-II questions are scenario-based. There is often more
-            than one plausible answer — choose the response that best reflects the Scrum Master's
-            role as servant leader, coach, and facilitator.
+            ⚠️ <strong>Note:</strong> PSM-II questions are scenario-based. There is often more than
+            one plausible answer — choose the response that best reflects the Scrum Master's role as
+            servant leader, coach, and facilitator.
           </span>
         </div>
         <button
@@ -211,17 +219,106 @@ function StartScreen({ onStart }) {
   );
 }
 
+function ErrorScreen({ message, onRetry, onBackToStart }) {
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        background: "linear-gradient(145deg, #0a0e1a 0%, #121930 50%, #0d1224 100%)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "20px",
+        fontFamily: "'DM Sans', 'Segoe UI', system-ui, sans-serif",
+      }}
+    >
+      <div
+        role="alert"
+        style={{
+          maxWidth: 520,
+          width: "100%",
+          background: "rgba(255,255,255,0.03)",
+          border: "1px solid rgba(248,113,113,0.18)",
+          borderRadius: 16,
+          padding: "32px 28px",
+          textAlign: "center",
+        }}
+      >
+        <h1 style={{ color: "#fff", fontSize: 28, margin: "0 0 12px 0" }}>
+          Could not load the exam
+        </h1>
+        <p style={{ color: "rgba(255,255,255,0.65)", fontSize: 15, lineHeight: 1.6, margin: 0 }}>
+          {message}
+        </p>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            gap: 12,
+            flexWrap: "wrap",
+            marginTop: 28,
+          }}
+        >
+          <button
+            onClick={onRetry}
+            style={{
+              background: "linear-gradient(135deg, #3182ce 0%, #2563eb 100%)",
+              color: "#fff",
+              border: "none",
+              borderRadius: 12,
+              padding: "12px 24px",
+              fontSize: 15,
+              fontWeight: 700,
+              cursor: "pointer",
+            }}
+          >
+            Try again
+          </button>
+          <button
+            onClick={onBackToStart}
+            style={{
+              background: "rgba(255,255,255,0.04)",
+              color: "rgba(255,255,255,0.65)",
+              border: "1px solid rgba(255,255,255,0.08)",
+              borderRadius: 12,
+              padding: "12px 24px",
+              fontSize: 15,
+              fontWeight: 600,
+              cursor: "pointer",
+            }}
+          >
+            Back to start
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function QuestionCard({ question, currentAnswer, onAnswer, index, total }) {
   const isMultiple = question.type === "multiple";
   const selected = currentAnswer || [];
-  const toggleOption = (idx) => {
+  const maxSelections =
+    isMultiple && Number.isInteger(question.selectCount) ? question.selectCount : null;
+  const selectionLimitReached = maxSelections !== null && selected.length >= maxSelections;
+  const toggleOption = (optionIndex) => {
     if (isMultiple) {
-      const n = selected.includes(idx) ? selected.filter((i) => i !== idx) : [...selected, idx];
-      onAnswer(n);
+      const isSelected = selected.includes(optionIndex);
+      if (!isSelected && selectionLimitReached) return;
+      const nextAnswer = isSelected
+        ? selected.filter((selectedIndex) => selectedIndex !== optionIndex)
+        : [...selected, optionIndex];
+      onAnswer(nextAnswer);
     } else {
-      onAnswer([idx]);
+      onAnswer([optionIndex]);
     }
   };
+  const multipleStatusText =
+    maxSelections === null
+      ? null
+      : selected.length === maxSelections
+        ? `Selected ${selected.length} of ${maxSelections}. Deselect an option to choose another.`
+        : `Selected ${selected.length} of ${maxSelections}. Choose ${maxSelections - selected.length} more.`;
   const catColors = {
     "Scrum Mastery": {
       bg: "rgba(129,140,248,0.08)",
@@ -327,11 +424,13 @@ function QuestionCard({ question, currentAnswer, onAnswer, index, total }) {
       >
         {question.options.map((opt, idx) => {
           const isSel = selected.includes(idx);
+          const isDisabled = isMultiple && !isSel && selectionLimitReached;
           return (
             <button
               key={idx}
               role={isMultiple ? "checkbox" : "radio"}
               aria-checked={isSel}
+              disabled={isDisabled}
               onClick={() => toggleOption(idx)}
               style={{
                 display: "flex",
@@ -343,7 +442,8 @@ function QuestionCard({ question, currentAnswer, onAnswer, index, total }) {
                   ? "1px solid rgba(99,179,237,0.4)"
                   : "1px solid rgba(255,255,255,0.06)",
                 background: isSel ? "rgba(99,179,237,0.08)" : "rgba(255,255,255,0.015)",
-                cursor: "pointer",
+                cursor: isDisabled ? "not-allowed" : "pointer",
+                opacity: isDisabled ? 0.45 : 1,
                 textAlign: "left",
                 transition: "all 0.15s",
                 color: "#fff",
@@ -381,6 +481,15 @@ function QuestionCard({ question, currentAnswer, onAnswer, index, total }) {
             </button>
           );
         })}
+        {multipleStatusText && (
+          <div
+            role="status"
+            aria-live="polite"
+            style={{ color: "rgba(255,255,255,0.55)", fontSize: 12, marginTop: 2 }}
+          >
+            {multipleStatusText}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -553,6 +662,8 @@ function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }) {
                 }}
               >
                 <button
+                  aria-controls={`review-question-${q.id}`}
+                  aria-expanded={exp}
                   onClick={() => setExpandedId(exp ? null : q.id)}
                   style={{
                     width: "100%",
@@ -604,6 +715,7 @@ function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }) {
                 </button>
                 {exp && (
                   <div
+                    id={`review-question-${q.id}`}
                     style={{
                       padding: "0 20px 20px",
                       borderTop: "1px solid rgba(255,255,255,0.04)",
@@ -764,7 +876,9 @@ export default function PSMExam() {
   const [timeLeft, setTimeLeft] = useState(TOTAL_TIME);
   const [flagged, setFlagged] = useState(new Set());
   const [showNav, setShowNav] = useState(false);
+  const [loadError, setLoadError] = useState(null);
   const timerRef = useRef(null);
+  const navDialogRef = useRef(null);
   const initialized = useRef(false);
 
   const saveTimerRef = useRef(null);
@@ -829,6 +943,8 @@ export default function PSMExam() {
   }, [phase, doSave]);
 
   const startExam = useCallback(() => {
+    setLoadError(null);
+    setPhase("loading");
     loadQuestions()
       .then((allQuestions) => {
         const selected = shuffleArray(allQuestions).slice(0, EXAM_SIZE);
@@ -841,6 +957,8 @@ export default function PSMExam() {
       })
       .catch((err) => {
         console.error("Failed to load questions:", err);
+        setLoadError("The question pool could not be loaded. Check your connection and try again.");
+        setPhase("error");
       });
   }, []);
 
@@ -867,11 +985,69 @@ export default function PSMExam() {
     }
   }, [phase]);
 
+  useEffect(() => {
+    if (!showNav) return;
+
+    const dialogElement = navDialogRef.current;
+    const previouslyFocusedElement = document.activeElement;
+    const focusableSelector =
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+    const getFocusableElements = () =>
+      dialogElement
+        ? Array.from(dialogElement.querySelectorAll(focusableSelector)).filter(
+            (element) =>
+              !element.hasAttribute("disabled") && element.getAttribute("aria-hidden") !== "true",
+          )
+        : [];
+
+    getFocusableElements()[0]?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setShowNav(false);
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusableElements = getFocusableElements();
+      if (focusableElements.length === 0) return;
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      if (previouslyFocusedElement && typeof previouslyFocusedElement.focus === "function") {
+        previouslyFocusedElement.focus();
+      }
+    };
+  }, [showNav]);
+
   const finishExam = useCallback(() => {
+    const unansweredCount = questions.length - getAnsweredCount(answers);
+    if (unansweredCount > 0) {
+      const shouldSubmit = window.confirm(
+        `You still have ${unansweredCount} unanswered question${unansweredCount === 1 ? "" : "s"}. Submit anyway?`,
+      );
+      if (!shouldSubmit) return;
+    }
+
     clearInterval(timerRef.current);
     clearInterval(saveTimerRef.current);
     setPhase("review");
-  }, []);
+  }, [answers, questions.length]);
 
   const globalStyles = (
     <style>{`
@@ -879,6 +1055,7 @@ export default function PSMExam() {
       @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
       * { box-sizing: border-box; }
       button { font-family: inherit; }
+      button:focus-visible { outline: 2px solid #63b3ed; outline-offset: 2px; }
       .start-btn:hover { transform: translateY(-2px); }
       ::-webkit-scrollbar { width: 6px; }
       ::-webkit-scrollbar-track { background: transparent; }
@@ -911,6 +1088,20 @@ export default function PSMExam() {
         <StartScreen onStart={startExam} />
       </>
     );
+  if (phase === "error")
+    return (
+      <>
+        {globalStyles}
+        <ErrorScreen
+          message={loadError || "The exam could not be loaded. Please try again."}
+          onRetry={startExam}
+          onBackToStart={() => {
+            setLoadError(null);
+            setPhase("start");
+          }}
+        />
+      </>
+    );
   if (phase === "review")
     return (
       <>
@@ -926,7 +1117,7 @@ export default function PSMExam() {
     );
 
   const q = questions[currentQ];
-  const answeredCount = Object.keys(answers).length;
+  const answeredCount = getAnsweredCount(answers);
   const isUrgent = timeLeft < 300;
   const progress = ((currentQ + 1) / questions.length) * 100;
 
@@ -958,6 +1149,7 @@ export default function PSMExam() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
+            flexWrap: "wrap",
             gap: 12,
           }}
         >
@@ -1019,6 +1211,11 @@ export default function PSMExam() {
         </div>
         <div style={{ height: 2, background: "rgba(255,255,255,0.03)" }}>
           <div
+            role="progressbar"
+            aria-label="Exam progress"
+            aria-valuemin={1}
+            aria-valuemax={questions.length}
+            aria-valuenow={currentQ + 1}
             style={{
               height: "100%",
               width: `${progress}%`,
@@ -1032,7 +1229,9 @@ export default function PSMExam() {
       {showNav && (
         <div
           role="dialog"
-          aria-label="Question Navigator"
+          aria-modal="true"
+          aria-labelledby="question-navigator-title"
+          ref={navDialogRef}
           style={{
             position: "fixed",
             inset: 0,
@@ -1067,8 +1266,11 @@ export default function PSMExam() {
                 marginBottom: 20,
               }}
             >
-              <h3 style={{ color: "#fff", margin: 0, fontSize: 18 }}>Question Navigator</h3>
+              <h3 id="question-navigator-title" style={{ color: "#fff", margin: 0, fontSize: 18 }}>
+                Question Navigator
+              </h3>
               <button
+                aria-label="Close question navigator"
                 onClick={() => setShowNav(false)}
                 style={{
                   background: "rgba(255,255,255,0.06)",
@@ -1083,9 +1285,15 @@ export default function PSMExam() {
                 ×
               </button>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(10, 1fr)", gap: 6 }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(44px, 1fr))",
+                gap: 6,
+              }}
+            >
               {questions.map((_, i) => {
-                const ans = answers[i] !== undefined,
+                const ans = hasAnswer(answers[i]),
                   cur = i === currentQ,
                   fl = flagged.has(i);
                 return (
@@ -1204,7 +1412,16 @@ export default function PSMExam() {
         <QuestionCard
           question={q}
           currentAnswer={answers[currentQ]}
-          onAnswer={(ans) => setAnswers((prev) => ({ ...prev, [currentQ]: ans }))}
+          onAnswer={(answer) =>
+            setAnswers((previousAnswers) => {
+              if (answer.length === 0) {
+                const nextAnswers = { ...previousAnswers };
+                delete nextAnswers[currentQ];
+                return nextAnswers;
+              }
+              return { ...previousAnswers, [currentQ]: answer };
+            })
+          }
           index={currentQ}
           total={questions.length}
         />
@@ -1216,6 +1433,7 @@ export default function PSMExam() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
+            flexWrap: "wrap",
             gap: 12,
             paddingBottom: 24,
           }}
