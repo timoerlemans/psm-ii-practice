@@ -1,6 +1,13 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 
+// Self-hosted font: no requests to Google Fonts, so visitor IP addresses are not shared with a third party.
+import "@fontsource/dm-sans/latin-400.css";
+import "@fontsource/dm-sans/latin-500.css";
+import "@fontsource/dm-sans/latin-600.css";
+import "@fontsource/dm-sans/latin-700.css";
+import "@fontsource/dm-sans/latin-800.css";
+
 import PSMExam from "./PSMExam";
 
 if (!window.storage) {

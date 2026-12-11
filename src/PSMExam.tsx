@@ -1111,7 +1111,6 @@ export default function PSMExam() {
 
   const globalStyles = (
     <style>{`
-      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
       @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
       * { box-sizing: border-box; }
       button { font-family: inherit; }
