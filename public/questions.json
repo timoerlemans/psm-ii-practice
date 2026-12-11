@@ -1,0 +1,1523 @@
+[
+  {
+    "id": 1,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "Midway through a Sprint, a competitor's launch makes the Sprint Goal obsolete. The Developers are about 70% through the Sprint Backlog and propose to finish it anyway 'so the work isn't wasted'. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Support finishing the Sprint Backlog, since the work is nearly complete and abandoning it now would waste the effort already invested.",
+      "Make sure the Product Owner knows that cancelling the Sprint is their decision, and help the Scrum Team inspect the situation before it is made.",
+      "Ask the Developers to swap the remaining Sprint Backlog items for work aligned with the new market situation and keep the current Sprint running.",
+      "Shorten the current Sprint by a week so that a new Sprint Planning with a new Sprint Goal can start as early as possible."
+    ],
+    "correct": [1],
+    "explanation": "A Sprint may be cancelled when its Sprint Goal becomes obsolete, and only the Product Owner has the authority to cancel it. The Scrum Master makes sure that decision sits with the Product Owner and is taken with transparency. Finishing work that no longer serves a goal is waste and the sunk-cost argument does not change that. Swapping in new work without a new Sprint Goal hides the cancellation and skips Sprint Planning. Changing the Sprint length mid-Sprint is not allowed; Sprints have a fixed length.",
+    "tags": ["Sprint Goal", "Sprint Cancellation", "Product Owner"]
+  },
+  {
+    "id": 2,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "Your organization publishes a Definition of Done that all product teams must follow. One Scrum Team finds it too weak: Increments that meet it still need a week of hardening before release. The Developers ask whether they may change it. What is the BEST guidance?",
+    "type": "single",
+    "options": [
+      "Treat the organizational standard as the minimum and add stricter criteria that fit this product, so less undone work remains before release.",
+      "Follow the organizational standard exactly as written and raise the concern with the people who own it, because consistency across teams matters most.",
+      "Replace the organizational standard with the team's own Definition of Done, since the Developers are accountable for the quality of their work.",
+      "Keep the standard unchanged and add a hardening Sprint before each release, which makes the remaining work transparent without changing the definition."
+    ],
+    "correct": [0],
+    "explanation": "If the Definition of Done is part of the organization's standards, all Scrum Teams must follow it as a minimum. Nothing prevents a Scrum Team from creating a stricter Definition of Done appropriate for its product; doing so reduces undone work and improves transparency. Following a weak standard while hardening later keeps the problem hidden. Replacing the organizational standard violates it. Hardening Sprints are an anti-pattern: every Sprint should produce a usable, releasable Increment.",
+    "tags": ["Definition of Done", "Transparency", "Commitments"]
+  },
+  {
+    "id": 3,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "During Sprint Planning, the Product Owner proposes the Sprint Goal 'Complete PBI-112, PBI-118 and PBI-121' and the Developers accept it without discussion. Halfway through the Sprint, PBI-121 turns out to be much larger than expected. Which TWO statements describe the MOST important consequences of this kind of Sprint Goal? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "Any change in scope means failing the Sprint Goal, so the Developers have no room to renegotiate the work with the Product Owner.",
+      "The goal gives little coherence or focus, so Developers are more likely to work on separate items than together toward one objective.",
+      "Because the Product Owner proposed it instead of the Developers, the Sprint Goal is not valid and must be recreated by the Developers.",
+      "The Sprint should be cancelled by the Product Owner, because the Sprint Goal can no longer be met in its current form.",
+      "The Scrum Master should replace it with a more outcome-oriented Sprint Goal so the rest of the Sprint can still succeed."
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "The Sprint Goal is the single objective for the Sprint; it creates coherence and focus and gives the Developers flexibility in terms of the exact work needed. A goal that is just a list of items removes that flexibility (any scope change 'fails' the goal) and invites everyone to work on their own item. The Product Owner proposing value is normal; the whole Scrum Team collaborates to define the Sprint Goal, so it is not invalid for that reason. An unachievable goal is not an obsolete goal, so cancellation is not indicated. The Scrum Master does not rewrite the Sprint Goal for the team.",
+    "tags": ["Sprint Goal", "Sprint Planning", "Commitments"]
+  },
+  {
+    "id": 4,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "The Developers' Daily Scrum has turned into individual updates directed at the Scrum Master, who takes notes. The Developers say it works well 'because the Scrum Master always knows what's going on'. What should the Scrum Master do FIRST?",
+    "type": "single",
+    "options": [
+      "Stop attending the Daily Scrum from tomorrow onward, so that the Developers are forced to talk to each other instead of reporting.",
+      "Ask the Developers how the event helps them inspect progress toward the Sprint Goal and adapt their plan, and let them redesign it.",
+      "Introduce a fixed format in which each Developer states what they did and will do toward the Sprint Goal, so the focus shifts to the goal.",
+      "Keep facilitating it as it is, since the Developers find it valuable and the Scrum Master gains insight into progress and impediments."
+    ],
+    "correct": [1],
+    "explanation": "The Daily Scrum is for the Developers to inspect progress toward the Sprint Goal and adapt the Sprint Backlog. The Developers can select whatever structure and techniques they want. Helping them reconnect with the purpose, and letting them decide how to change it, builds ownership. Walking away abruptly may eventually be useful, but as a first step it does not create understanding. Imposing a fixed format takes the choice away from the Developers. Continuing turns the event into a status meeting for the Scrum Master.",
+    "tags": ["Daily Scrum", "Self-Managing Teams", "Coaching"]
+  },
+  {
+    "id": 5,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "Sprint Planning regularly exceeds its timebox. The Scrum Master observes that the team debates detailed technical designs for every candidate item before anyone has discussed the Sprint Goal. Which approach BEST addresses this?",
+    "type": "single",
+    "options": [
+      "Help the team start with why the Sprint is valuable and craft the Sprint Goal, then select work and plan just enough of the how to begin.",
+      "Ask the Developers to complete all technical design during refinement, so Sprint Planning only has to confirm which items fit in the Sprint.",
+      "End Sprint Planning strictly at the timebox and let the Developers continue the design discussions during the first days of the Sprint.",
+      "Ask the Product Owner to prepare a proposed Sprint Backlog upfront so the Developers only need to review and confirm it in the event."
+    ],
+    "correct": [0],
+    "explanation": "Sprint Planning addresses three topics: why this Sprint is valuable (Sprint Goal), what can be Done, and how the chosen work will get done. Starting with the why gives focus to everything else, and the Developers only need to decompose the work for the first days of the Sprint in detail. Doing all design in refinement front-loads too much. Cutting off at the timebox respects the rule but leaves the cause untouched. A pre-made Sprint Backlog removes the Developers' accountability for selecting work and creating their plan.",
+    "tags": ["Sprint Planning", "Sprint Goal", "Timebox"]
+  },
+  {
+    "id": 6,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "The Developers propose to drop the Daily Scrum because they coordinate all day in a chat channel. The Scrum Master notices that blockers are mentioned in the chat but the plan is rarely adjusted and the Sprint Goal is hardly discussed. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Accept the proposal, because Developers are self-managing and may choose any technique that helps them coordinate their daily work.",
+      "Share the observation and explore with the Developers how a Daily Scrum in a format of their choosing could help them inspect progress toward the goal.",
+      "Explain that the Daily Scrum is mandatory and ask the Product Owner to attend every day so that the event actually takes place.",
+      "Let the team run the experiment without a Daily Scrum for one Sprint, and then evaluate the results together with the Product Owner in the Sprint Retrospective."
+    ],
+    "correct": [1],
+    "explanation": "The Daily Scrum is a required event; leaving it out means the result is no longer Scrum and the purpose it serves is lost. The Developers are free to choose its structure and techniques. The Scrum Master shares what they observed (the plan is not adapted, the goal is not inspected) and helps the Developers find a form that serves them. Accepting the proposal or 'experimenting' with removing an event drops an element of Scrum. Mandating attendance via the Product Owner relies on authority instead of understanding.",
+    "tags": ["Daily Scrum", "Scrum Events", "Coaching"]
+  },
+  {
+    "id": 7,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "True or False: If the Scrum Master is actively working on items in the Sprint Backlog, they participate in the Daily Scrum as a Developer.",
+    "type": "single",
+    "options": ["True", "False"],
+    "correct": [0],
+    "explanation": "True. The Scrum Guide states that if the Product Owner or Scrum Master are actively working on items in the Sprint Backlog, they participate in the Daily Scrum as Developers.",
+    "tags": ["Daily Scrum", "Accountabilities"]
+  },
+  {
+    "id": 8,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "True or False: A Done Increment should only be released to customers after it has been inspected by stakeholders at the Sprint Review.",
+    "type": "single",
+    "options": ["True", "False"],
+    "correct": [1],
+    "explanation": "False. Multiple Increments may be created within a Sprint and an Increment may be delivered to stakeholders before the end of the Sprint. The Scrum Guide explicitly says the Sprint Review should never be considered a gate to releasing value.",
+    "tags": ["Increment", "Sprint Review", "Release"]
+  },
+  {
+    "id": 9,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "Three Scrum Teams work on the same product. Each team has its own Definition of Done, and the integrated product often fails in production. Which TWO arrangements are in line with the Scrum Guide? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "The teams share one Product Goal, one Product Backlog and one Product Owner for the product.",
+      "The teams mutually define and comply with the same Definition of Done for the product.",
+      "Each team has its own Product Owner, and the Product Owners align their priorities weekly.",
+      "A separate integration team validates the combined work of all teams before each release.",
+      "The Scrum Masters define one shared Definition of Done so that it is applied consistently."
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "When multiple Scrum Teams work on the same product, they should share the same Product Goal, Product Backlog and Product Owner, and they must mutually define and comply with the same Definition of Done. Separate Product Owners fragment accountability for value. A separate integration team after the Sprint creates undone work and hand-offs. The Definition of Done is created by the Scrum Teams, not by the Scrum Masters alone.",
+    "tags": ["Definition of Done", "Multiple Teams", "Product Backlog"]
+  },
+  {
+    "id": 10,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "A Product Owner wants the Scrum Team to pursue two Product Goals in parallel: launching a mobile channel and improving the existing web checkout of the same product. What is the BEST response from the Scrum Master?",
+    "type": "single",
+    "options": [
+      "Help the Product Owner choose which objective to pursue first, and make the trade-off transparent to the stakeholders of both initiatives.",
+      "Support the plan, provided the Product Backlog is ordered so both Product Goals make visible progress in each of the coming Sprints.",
+      "Suggest splitting the team into two smaller teams, each with its own Product Goal and Product Backlog, so that the team can keep its focus on both initiatives.",
+      "Suggest formulating each Sprint Goal so that it contributes to both Product Goals at once, which keeps both initiatives moving."
+    ],
+    "correct": [0],
+    "explanation": "The Product Goal is the long-term objective for the Scrum Team, and the Scrum Team must fulfill (or abandon) one objective before taking on the next. Helping the Product Owner make the choice and its trade-offs transparent is the Scrum Master's service. Parallel Product Goals dilute focus regardless of how the backlog is ordered. Separate backlogs for the same product split product ownership. Writing Sprint Goals that serve two Product Goals just hides the parallelism.",
+    "tags": ["Product Goal", "Commitments", "Product Owner"]
+  },
+  {
+    "id": 11,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "A team says they 'do Scrum, but without the Sprint Retrospective', because improvements are already discussed informally during the Sprint. A manager asks the Scrum Master whether this is acceptable. Which answer BEST reflects the Scrum Guide?",
+    "type": "single",
+    "options": [
+      "Yes; Scrum is a lightweight framework, so teams may leave out the elements that do not add value in their specific context.",
+      "No; leaving out elements covers up problems and limits the benefits of Scrum, and the result can no longer be called Scrum.",
+      "Yes, provided that the improvements are captured in the Product Backlog and ordered there by the Product Owner like other work.",
+      "Only temporarily; the Retrospective may be skipped until the team is mature enough to benefit from a formal improvement event."
+    ],
+    "correct": [1],
+    "explanation": "The Scrum Guide states that Scrum's roles, events, artifacts and rules are immutable. Changing the core design or ideas of Scrum, leaving out elements, or not following the rules covers up problems and limits the benefits of Scrum, potentially even rendering it useless. Scrum can be implemented only in its entirety, and practices can be added within it. None of the 'yes, if' answers change that.",
+    "tags": ["Scrum Theory", "Sprint Retrospective", "Scrum Events"]
+  },
+  {
+    "id": 12,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "A newly appointed Product Owner tells the Scrum Master: 'I have no idea how you can help me. You are there for the Developers, right?' Which THREE are ways in which the Scrum Master serves the Product Owner, according to the Scrum Guide? (Choose three)",
+    "type": "multiple",
+    "options": [
+      "Helping find techniques for effective Product Goal definition and Product Backlog management",
+      "Helping the Scrum Team understand the need for clear and concise Product Backlog items",
+      "Helping establish empirical product planning for a complex environment",
+      "Ordering the Product Backlog when the Product Owner is not available to do so",
+      "Writing acceptance criteria so that items are ready before Sprint Planning",
+      "Representing the stakeholders when they are unable to attend the Sprint Review"
+    ],
+    "correct": [0, 1, 2],
+    "selectCount": 3,
+    "scoring": "partial",
+    "explanation": "The Scrum Guide lists these services to the Product Owner: helping find techniques for effective Product Goal definition and Product Backlog management; helping the Scrum Team understand the need for clear and concise Product Backlog items; helping establish empirical product planning for a complex environment; and facilitating stakeholder collaboration as requested or needed. Ordering the backlog, writing items and representing stakeholders are Product Owner work, not Scrum Master work.",
+    "tags": ["Accountabilities", "Product Owner", "Scrum Master"]
+  },
+  {
+    "id": 13,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "Mid-Sprint, the Developers discover that one Sprint Backlog item needs far more work than forecast. Completing it would endanger the Sprint Goal, while dropping it would not. What should happen?",
+    "type": "single",
+    "options": [
+      "The Developers and the Product Owner renegotiate the scope of the Sprint Backlog while keeping the Sprint Goal intact.",
+      "The Developers keep the item and extend the Sprint by a few days to protect both the Sprint Goal and their forecast.",
+      "The Product Owner cancels the Sprint, because the forecast made during Sprint Planning is no longer achievable.",
+      "The Scrum Master removes the item from the Sprint Backlog and returns it to the top of the Product Backlog."
+    ],
+    "correct": [0],
+    "explanation": "During the Sprint, no changes are made that would endanger the Sprint Goal, and scope may be clarified and renegotiated with the Product Owner as more is learned. If the work turns out different than expected, the Developers collaborate with the Product Owner to negotiate the scope of the Sprint Backlog without affecting the Sprint Goal. Sprints have a fixed length. A missed forecast is not a reason to cancel. The Sprint Backlog belongs to the Developers, not the Scrum Master.",
+    "tags": ["Sprint Backlog", "Sprint Goal", "Scope"]
+  },
+  {
+    "id": 14,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "During Product Backlog refinement, the Product Owner repeatedly pushes the Developers to lower their size estimates so more items fit into upcoming Sprints. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Coach the Product Owner that the Developers do the sizing, and that the Product Owner can influence it by helping them understand trade-offs.",
+      "Let the Product Owner adjust the estimates, because the Product Owner is accountable for maximizing value and therefore also for the release forecast.",
+      "Advise the Developers to add a safety buffer to every estimate, so the pressure from the Product Owner no longer affects the forecast.",
+      "Suggest that the team stops estimating altogether and simply counts items, which removes the source of the conflict right away."
+    ],
+    "correct": [0],
+    "explanation": "The Scrum Guide states that the Developers who will be doing the work are responsible for the sizing. The Product Owner may influence the Developers by helping them understand and select trade-offs. Letting the Product Owner set estimates destroys their value as a forecast. Hidden buffers reduce transparency. Switching techniques may be a valid team choice later, but it avoids the underlying misunderstanding about accountability.",
+    "tags": ["Product Backlog Refinement", "Estimation", "Product Owner"]
+  },
+  {
+    "id": 15,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "In the Sprint Retrospective, the team identifies an improvement to their deployment pipeline as the most impactful change they can make. The Product Owner worries this will take capacity away from the next Sprint Goal. Which statement is MOST accurate?",
+    "type": "single",
+    "options": [
+      "Improvements must first be added to the Product Backlog and ordered by the Product Owner before the Developers are allowed to work on them.",
+      "The most impactful improvements are addressed as soon as possible and may even be added to the Sprint Backlog for the next Sprint.",
+      "Improvement work is best done in a dedicated improvement Sprint, so that regular Sprint Goals are not affected by it at all.",
+      "The Scrum Guide requires that every Sprint Backlog contains at least one improvement item from the previous Retrospective."
+    ],
+    "correct": [1],
+    "explanation": "The 2020 Scrum Guide says the Scrum Team identifies the most helpful changes to improve its effectiveness, and that the most impactful improvements are addressed as soon as possible; they may even be added to the Sprint Backlog for the next Sprint. Requiring at least one improvement in every Sprint Backlog was a rule in the 2017 Guide that was removed in 2020. Dedicated 'improvement Sprints' are not part of Scrum, and the Product Owner does not gate how the Scrum Team improves its own process.",
+    "tags": ["Sprint Retrospective", "Continuous Improvement", "Sprint Backlog"]
+  },
+  {
+    "id": 16,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "A Scrum Team has grown to 14 people after management added four specialists to speed things up. Daily Scrums now take 30 minutes, decisions take longer, and Developers say they no longer know what everyone is working on. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Explain that a Scrum Team must never exceed 10 people, and ask management to move four people to a different team.",
+      "Help the team consider reorganizing into multiple cohesive Scrum Teams that share the same Product Goal, Product Backlog and Product Owner.",
+      "Split the Developers into two sub-teams that each hold their own Daily Scrum, but that share one Sprint Planning, Sprint Review and Sprint Retrospective.",
+      "Extend the Daily Scrum timebox to thirty minutes so that every person in the larger team still has enough time to contribute."
+    ],
+    "correct": [1],
+    "explanation": "The Scrum Guide says a Scrum Team is typically 10 or fewer people; when teams become too large, they should consider reorganizing into multiple cohesive Scrum Teams, each focused on the same product and sharing the same Product Goal, Product Backlog and Product Owner. 'Typically' is not a hard limit, and management should not decide this for the team. Sub-teams without full Scrum accountabilities and longer timeboxes treat the symptom.",
+    "tags": ["Scrum Team", "Team Size", "Multiple Teams"]
+  },
+  {
+    "id": 17,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "The Developers update the Sprint Backlog only just before the Sprint Review, so it looks on track all Sprint until it suddenly isn't. What is the MOST important risk the Scrum Master should make transparent?",
+    "type": "single",
+    "options": [
+      "Stakeholders will lose confidence in the team once its reported velocity turns out to be inaccurate at the end of the Sprint.",
+      "Decisions during the Sprint are based on a wrong picture, so inspection and adaptation lose their value and risk increases.",
+      "The Product Owner will be unable to calculate a reliable release date for the stakeholders who depend on this product.",
+      "The Scrum Master cannot give management an accurate view of progress, which damages trust in Scrum across the organization."
+    ],
+    "correct": [1],
+    "explanation": "Decisions to optimize value and control risk are made based on the perceived state of the artifacts. Where transparency is incomplete, these decisions can be flawed, value may diminish and risk may increase. Inspection without transparency is misleading. The other options are side effects, and reporting to management is not the purpose of the Sprint Backlog.",
+    "tags": ["Transparency", "Sprint Backlog", "Empiricism"]
+  },
+  {
+    "id": 18,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "Stakeholders want to give feedback more often than the current four-week Sprints allow. The Developers fear that shorter Sprints leave too little time to reach Done. How should the Scrum Master help the Scrum Team frame this decision?",
+    "type": "single",
+    "options": [
+      "Shorter Sprints mean more learning cycles and less risk of cost and effort; weigh that against the team's ability to deliver a Done Increment.",
+      "Sprint length is the Product Owner's decision alone, so the Scrum Master should help the Developers accept whatever the Product Owner ends up deciding.",
+      "Keep four-week Sprints and invite stakeholders to the Daily Scrum, so they can give feedback more often without changing the cadence.",
+      "Vary the Sprint length each Sprint, depending on how much feedback stakeholders need at that moment and how much work is planned."
+    ],
+    "correct": [0],
+    "explanation": "Shorter Sprints can be employed to generate more learning cycles and limit risk of cost and effort to a smaller time frame. At the same time, each Sprint must produce at least one Done Increment. The Scrum Team weighs these factors together. The Daily Scrum is an event for the Developers, not a stakeholder feedback forum. Sprints are kept at a consistent length to provide cadence. Note also that feedback is not restricted to the Sprint Review: Increments can be released and inspected during the Sprint.",
+    "tags": ["Sprint", "Timebox", "Empiricism"]
+  },
+  {
+    "id": 19,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "Late in the Sprint, a Developer discovers a serious defect but keeps quiet because the team is 'almost Done' and doesn't want to disappoint stakeholders at the Sprint Review. Which TWO Scrum values are MOST directly at stake? (Choose two)",
+    "type": "multiple",
+    "options": ["Openness", "Courage", "Focus", "Commitment", "Respect"],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "exact",
+    "explanation": "Openness means the Scrum Team and its stakeholders are open about the work and the challenges. Courage means having the courage to do the right thing and work on tough problems, including bringing bad news. Hiding a defect to avoid disappointment violates both. Focus, commitment and respect are relevant to teamwork in general, but are not what is primarily missing here.",
+    "tags": ["Scrum Values", "Transparency"]
+  },
+  {
+    "id": 20,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "The Product Owner tells stakeholders that '80% of the release is developed', although none of the items meet the Definition of Done yet. Which statement BEST describes the problem?",
+    "type": "single",
+    "options": [
+      "The percentage is only a rough estimate; it should be expressed in story points to give stakeholders a more accurate view of the progress.",
+      "Work that is not Done is not part of an Increment, so the reported progress creates false transparency about what has been achieved.",
+      "Progress toward a release may only be shared with stakeholders during the Sprint Review, not in between the Scrum events.",
+      "Reporting progress to stakeholders is an accountability of the Scrum Master, so the Product Owner is stepping outside their role."
+    ],
+    "correct": [1],
+    "explanation": "The moment a Product Backlog item meets the Definition of Done, an Increment is born. Work that does not meet the Definition of Done is not part of the Increment and its real state is unknown. Reporting it as '80% done' gives a false sense of progress and leads to flawed decisions. Changing units does not fix this. Progress can be communicated at any time, and doing so is not the Scrum Master's accountability.",
+    "tags": ["Definition of Done", "Increment", "Transparency"]
+  },
+  {
+    "id": 21,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "A steering committee of five senior managers insists on jointly approving every change to the order of the Product Backlog. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Facilitate a monthly committee session, so that the order of the Product Backlog reflects the combined priorities of all the senior managers involved.",
+      "Help the organization understand that the Product Owner is one person whose decisions must be respected; others influence by convincing them.",
+      "Agree to the arrangement, provided the Product Owner chairs the committee and has the deciding vote whenever the members disagree.",
+      "Let the committee order the top part of the Product Backlog, while the Product Owner remains free to order everything below it."
+    ],
+    "correct": [1],
+    "explanation": "The Product Owner is one person, not a committee. The Product Owner may represent the needs of many stakeholders in the Product Backlog, and those wanting to change it can do so by trying to convince the Product Owner. For Product Owners to succeed, the entire organization must respect their decisions. The other options all keep ordering decisions with a committee, whether partly or fully.",
+    "tags": ["Product Owner", "Product Backlog", "Organizational Impediments"]
+  },
+  {
+    "id": 22,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "A new Scrum Team asks the Scrum Master what is prescribed about the Daily Scrum. Which TWO statements are correct according to the Scrum Guide? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "It is a 15-minute event for the Developers, held at the same time and place every working day",
+      "The Developers can choose any structure and techniques, as long as it focuses on progress toward the Sprint Goal",
+      "The Scrum Master facilitates it and makes sure every Developer answers the same three questions",
+      "It is the only moment during the Sprint at which the Developers may adjust their plan",
+      "Stakeholders may join to receive a daily status update, as long as they do not speak"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "The Daily Scrum is a 15-minute event for the Developers, held at the same time and place every working day to reduce complexity. The Developers can select whatever structure and techniques they want, as long as it focuses on progress toward the Sprint Goal and produces an actionable plan. The three questions were removed from the 2020 Scrum Guide, and the Scrum Master does not have to facilitate it. Developers often meet throughout the day to adjust their plan. It is not a status meeting for stakeholders.",
+    "tags": ["Daily Scrum", "Scrum Events"]
+  },
+  {
+    "id": 23,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "At the end of Sprint Planning, a Developer says: 'Now that the Sprint Backlog is fixed, nothing can change until the Sprint Review.' Which TWO statements should the Scrum Master use to correct this? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "The Sprint Backlog is a plan by and for the Developers that is updated throughout the Sprint as more is learned",
+      "Scope may be clarified and renegotiated with the Product Owner as more is learned, without endangering the Sprint Goal",
+      "The Developers may change the Sprint Goal during the Sprint whenever their plan turns out to be unrealistic",
+      "The Product Owner may add new items to the Sprint Backlog at any time without consulting the Developers",
+      "Changes to the Sprint Backlog are only allowed when the Scrum Master approves them during the Daily Scrum"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "The Sprint Backlog is a highly visible, real-time picture of the work the Developers plan to accomplish, and it is updated throughout the Sprint as more is learned. Scope may be clarified and renegotiated with the Product Owner, but no changes are made that would endanger the Sprint Goal. The Sprint Goal itself is a commitment that remains stable. The Product Owner does not add work without the Developers, and the Scrum Master does not approve changes to the Developers' plan.",
+    "tags": ["Sprint Backlog", "Sprint Goal", "Scope"]
+  },
+  {
+    "id": 24,
+    "category": "Developing People and Teams",
+    "question": "The Developers say the Sprint Retrospective is pointless: the same three problems come up every time and nothing changes. Two of the three problems lie outside the team's control. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Help the team pick one small, visible improvement within their control, and take the other two on as impediments to work on with the organization.",
+      "Agree to pause the Retrospective for a few Sprints, until the organizational impediments behind the recurring problems have been resolved by management.",
+      "Ask the Product Owner to add all three problems to the Product Backlog, so they are ordered and handled alongside the product features.",
+      "Introduce a different Retrospective format every Sprint, so the event stays energizing and the team members remain engaged in it."
+    ],
+    "correct": [0],
+    "explanation": "Retrospectives lose credibility when nothing changes. Focusing on a small improvement the team can actually make restores a sense of progress, while issues outside the team's control are impediments the Scrum Master helps remove at the organizational level. Skipping the event removes the improvement mechanism. Not every improvement belongs in the Product Backlog, and the Product Owner cannot fix organizational impediments by ordering them. Varying formats can help engagement, but it does not address why nothing changes.",
+    "tags": ["Sprint Retrospective", "Continuous Improvement", "Impediments"]
+  },
+  {
+    "id": 25,
+    "category": "Developing People and Teams",
+    "question": "A senior Developer regularly dismisses others' ideas during refinement. Quieter Developers have stopped contributing. The Scrum Master has observed this for two Sprints. What is the BEST first step?",
+    "type": "single",
+    "options": [
+      "Name the behavior in the next Sprint Retrospective, so the whole team can address it together and agree on how to work with each other.",
+      "Talk privately with the senior Developer, share specific observations, and explore how their expertise could help others contribute.",
+      "Ask the senior Developer's line manager to include the behavior in the next performance review, so there is a clear incentive to change.",
+      "Change the refinement format so that the senior Developer always speaks last, without explaining to anyone why the format changed."
+    ],
+    "correct": [1],
+    "explanation": "A private conversation based on concrete observations respects the individual and gives them a chance to reflect without losing face. Framing it around how their expertise can help others turns the problem into a growth opportunity. Raising it publicly first may cause defensiveness and damage psychological safety. Escalating to a line manager bypasses the coaching relationship. A silent format change manipulates rather than coaches and does not create awareness.",
+    "tags": ["Coaching", "Psychological Safety", "Team Dynamics"]
+  },
+  {
+    "id": 26,
+    "category": "Developing People and Teams",
+    "question": "A newly formed Scrum Team keeps asking the Scrum Master to decide how to split work and who should pair with whom. Which response BEST supports the team's growth toward self-management?",
+    "type": "single",
+    "options": [
+      "Make these decisions for the first few Sprints yourself, and then announce a date after which the team is expected to decide for itself.",
+      "Ask questions that help the team explore options and decide, and teach relevant techniques when they lack the knowledge to choose.",
+      "Decline to answer and remind the team that self-managing teams make their own decisions about who does what and how.",
+      "Ask the Product Owner to make these decisions, because the Product Owner knows best which work is the most valuable."
+    ],
+    "correct": [1],
+    "explanation": "Self-management grows when people practice making decisions with support. Coaching questions build that capability, and teaching is appropriate where knowledge is missing. Deciding for the team creates dependency, even temporarily. Simply refusing leaves a new team without support and can feel like abandonment. The Product Owner does not decide how the Developers organize their work.",
+    "tags": ["Self-Managing Teams", "Coaching", "Teaching"]
+  },
+  {
+    "id": 27,
+    "category": "Developing People and Teams",
+    "question": "The Product Owner attends every Daily Scrum, walks the board and assigns tasks to individual Developers. The Developers seem fine with it and say it saves them time, but the Scrum Master notices they rarely discuss the Sprint Goal anymore. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Let it continue, since the Developers themselves do not see it as a problem and the Product Owner is clearly engaged.",
+      "Ask the Product Owner to stop attending the Daily Scrum, as the event is only meant for the Developers.",
+      "Coach the Product Owner and Developers on who owns the plan for the Sprint, and explore the effect on self-management.",
+      "Ask the Developers to discuss task assignments in the Sprint Retrospective rather than during the Daily Scrum."
+    ],
+    "correct": [2],
+    "explanation": "The Sprint Backlog is a plan by and for the Developers, and they are accountable for adapting it daily. When the Product Owner assigns tasks, the Developers' self-management and accountability erode, even if nobody objects. The Scrum Master coaches both sides so they understand why this matters. Just excluding the Product Owner treats the symptom without building understanding. Moving the topic to the Retrospective postpones the issue.",
+    "tags": ["Self-Managing Teams", "Product Owner", "Daily Scrum"]
+  },
+  {
+    "id": 28,
+    "category": "Developing People and Teams",
+    "question": "An experienced Developer openly calls Scrum 'a management fad' and participates minimally in events. Other team members are starting to echo this. What is the BEST approach?",
+    "type": "single",
+    "options": [
+      "Explore the Developer's concerns one-on-one to understand what is behind the resistance, and look at real problems it may point to.",
+      "Ask the team in the next Retrospective to agree on participation rules that every team member must follow from now on.",
+      "Escalate the situation to the Developer's manager, since the behavior is now starting to affect the rest of the team.",
+      "Arrange a training by an external coach so the whole team better understands the benefits of working with Scrum."
+    ],
+    "correct": [0],
+    "explanation": "Resistance often signals legitimate concerns, for example about how Scrum is being implemented. Seeking to understand creates trust and may reveal real impediments the team can address. Rules imposed through the group, escalation, or training all try to change behavior without understanding the cause, and may deepen the resistance.",
+    "tags": ["Coaching", "Change Resistance"]
+  },
+  {
+    "id": 29,
+    "category": "Developing People and Teams",
+    "question": "A newly formed team with no Scrum experience asks the Scrum Master how to run their first Sprint Retrospective. Which stance is MOST appropriate at this moment?",
+    "type": "single",
+    "options": [
+      "Teacher and facilitator: explain the purpose, offer a simple structure and facilitate it, and invite the team to adapt it later.",
+      "Coach: ask open questions so that the team discovers by itself how it wants to run the Retrospective from the very start.",
+      "Servant leader: step back completely and let the team self-organize the event, since the Retrospective belongs to them.",
+      "Mentor: share stories of how previous teams ran their Retrospectives and let the team choose what fits them best."
+    ],
+    "correct": [0],
+    "explanation": "The right stance depends on the situation. A team that lacks knowledge benefits most from teaching (explaining the purpose) and facilitation (running a good first event), with the explicit intent of handing ownership over as they learn. Pure coaching assumes the knowledge is already there. Stepping back completely is not servant leadership; it leaves the team without the help it asked for. Mentoring through stories can complement teaching but is less effective as a first step for a team with no experience at all.",
+    "tags": ["Scrum Master Stances", "Teaching", "Facilitation"]
+  },
+  {
+    "id": 30,
+    "category": "Developing People and Teams",
+    "question": "In Sprint Retrospectives, one team member speaks first and longest on every topic, and others mostly nod along. Which TWO facilitation approaches would BEST create space for other voices? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "Start each topic with silent individual reflection before sharing, for example with 1-2-4-All",
+      "Use structures where everyone contributes in turn, such as round-robins or small-group work",
+      "Ask the dominant team member to skip the next Retrospective so the others can speak freely",
+      "Make the Scrum Master the only person who decides who may speak, and for how long",
+      "Replace the discussion with an anonymous survey and have the Scrum Master present the results"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "Silent reflection and structured turn-taking (such as 1-2-4-All and round-robins) let every person form and share their thoughts before a dominant voice shapes the discussion, without singling anyone out. Excluding someone damages trust. A Scrum Master controlling all speaking turns makes the team dependent on them. Replacing discussion with a survey removes the conversation the team needs to improve together.",
+    "tags": ["Facilitation", "Liberating Structures", "Psychological Safety"]
+  },
+  {
+    "id": 31,
+    "category": "Developing People and Teams",
+    "question": "Two Developers disagree about an architectural choice. Over the past week, both have started gathering allies and talk about 'their side' winning. According to Speed Leas' levels of conflict, which level does this MOST likely indicate, and what is the best response?",
+    "type": "single",
+    "options": [
+      "Level 1, Problem to Solve: the Scrum Master can let the Developers resolve it themselves in a structured technical discussion.",
+      "Level 3, Contest: winning has become more important than solving the problem, so help the group refocus on shared goals and interests.",
+      "Level 4, Crusade: the parties now want to remove each other from the team, so the Scrum Master should escalate the situation to HR.",
+      "Level 2, Disagreement: the Developers are mainly protecting themselves, so the Scrum Master can wait for the conflict to settle down by itself."
+    ],
+    "correct": [1],
+    "explanation": "In Speed Leas' model, level 3 (Contest) is characterized by a win/lose mindset, people taking sides and forming alliances. At that level the Scrum Master should actively intervene, for example by helping the parties step back from positions to shared goals and interests and by facilitating a structured decision. Level 1 is a shared problem without blame, level 2 is self-protection with guarded language, and level 4 (Crusade) is about protecting one's group and principles, with the aim of getting rid of the other party.",
+    "tags": ["Conflict", "Facilitation", "Team Dynamics"]
+  },
+  {
+    "id": 32,
+    "category": "Developing People and Teams",
+    "question": "During a Retrospective, a technical disagreement turns personal and two team members start blaming each other. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Pause the discussion, acknowledge the tension, and help the group return to observable facts and shared goals before continuing.",
+      "Let the argument run its course, since productive conflict is a sign of a healthy team that feels safe to disagree openly.",
+      "End the Retrospective right away and talk with each of the two team members separately at a later moment that week.",
+      "Change the topic immediately so the Retrospective can still produce a set of improvement actions within the timebox."
+    ],
+    "correct": [0],
+    "explanation": "Conflict about ideas is healthy; conflict that becomes personal damages psychological safety. The Scrum Master intervenes as a facilitator: pausing, acknowledging emotions and redirecting to facts and shared goals keeps the conversation productive. Letting it run allows harm. Ending the event or changing the topic avoids the issue and signals that conflict cannot be handled within the team.",
+    "tags": ["Conflict", "Facilitation", "Sprint Retrospective"]
+  },
+  {
+    "id": 33,
+    "category": "Developing People and Teams",
+    "question": "A Developer privately tells the Scrum Master that a colleague's behavior is affecting their work, and asks the Scrum Master to keep this confidential. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Listen, help the Developer explore their options, including talking to the colleague directly, and keep the conversation confidential.",
+      "Bring the topic to the next Retrospective without naming anyone, so the team can discuss the underlying issue together.",
+      "Inform the colleague's line manager, because interpersonal issues between employees are a matter for management and HR.",
+      "Schedule a meeting between the two Developers this week and facilitate it so that the issue gets resolved quickly."
+    ],
+    "correct": [0],
+    "explanation": "Trust is the foundation of the Scrum Master's coaching relationship. Listening and helping the person think through their options, including addressing it directly, empowers them while respecting confidentiality. Raising it in the Retrospective, informing a manager or arranging a meeting all act on the information without consent, even if well-intended, and are likely to break trust.",
+    "tags": ["Coaching", "Psychological Safety", "Conflict"]
+  },
+  {
+    "id": 34,
+    "category": "Developing People and Teams",
+    "question": "The Developers decide on a branching strategy that the Scrum Master expects will cause integration problems. The decision is within the Developers' authority. What is the BEST stance?",
+    "type": "single",
+    "options": [
+      "Share the concern and the reasoning behind it openly, then support the decision and help the team inspect its results.",
+      "Accept the decision without comment, because voicing concerns would undermine the self-management of the Developers.",
+      "Ask the Product Owner to block the decision, because integration problems would directly affect the value of the product.",
+      "Keep quiet and let the team discover the problems on their own, since teams learn most from the mistakes they make."
+    ],
+    "correct": [0],
+    "explanation": "Self-management does not require the Scrum Master to hide relevant knowledge. Openness is a Scrum value: the Scrum Master shares their perspective, respects the Developers' decision and helps them inspect the outcome empirically. Staying silent withholds useful information, whether out of misplaced deference or to let them fail. Using the Product Owner to block the decision undermines the Developers' accountability for how they work.",
+    "tags": ["Self-Managing Teams", "Leadership Styles", "Scrum Values"]
+  },
+  {
+    "id": 35,
+    "category": "Developing People and Teams",
+    "question": "Management plans to rotate two Developers between Scrum Teams every Sprint to 'spread knowledge across the organization'. What is the MOST important effect the Scrum Master should make transparent?",
+    "type": "single",
+    "options": [
+      "Teams will keep re-forming, which erodes the stability and trust needed for high performance; knowledge can be shared in other ways.",
+      "Velocity will become harder to compare between the teams, which makes it more difficult for management to see which team performs best.",
+      "Each team's Definition of Done will need to be rewritten every Sprint, because the skills available in the team keep changing.",
+      "Product Owners will have to re-estimate their Product Backlogs every Sprint, because the composition of the teams keeps changing."
+    ],
+    "correct": [0],
+    "explanation": "Teams need time and stability to build trust, shared understanding and effective ways of working. Constant rotation keeps resetting team development. Knowledge sharing can be achieved through communities of practice, pairing across teams or joint refinement. Comparing velocity between teams is itself an anti-pattern. The Definition of Done does not depend on who is in the team, and estimates are made by Developers, not Product Owners.",
+    "tags": ["Team Development", "Team Stability", "Organizational Design and Culture"]
+  },
+  {
+    "id": 36,
+    "category": "Developing People and Teams",
+    "question": "Only one Developer can work on the database. Every Sprint, work queues up waiting for them and the Sprint Goal is at risk. Which TWO actions should the Scrum Master encourage? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "Help the team visualize the bottleneck and discuss how to limit work waiting on the specialist",
+      "Encourage pairing and knowledge sharing so more Developers can contribute to database work",
+      "Ask management to hire a second database specialist for the team as soon as possible",
+      "Have the specialist work overtime in the last days of the Sprint to clear the queue",
+      "Plan all database work one Sprint ahead so it never blocks work in the current Sprint"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "Scrum Teams are cross-functional: they have all the skills needed to create value each Sprint. Making the bottleneck transparent and spreading skills through pairing builds resilience and supports the Sprint Goal. Hiring another specialist keeps the single-skill dependency and is not the Scrum Master's first lever. Overtime is unsustainable. Planning work a Sprint ahead creates a hand-off pipeline instead of solving the cross-functionality gap.",
+    "tags": ["Cross-Functional Teams", "Flow", "Team Development"]
+  },
+  {
+    "id": 37,
+    "category": "Developing People and Teams",
+    "question": "Team members complain that some colleagues arrive late to events and ignore pairing requests. They ask the Scrum Master to 'enforce the rules'. What is the BEST response?",
+    "type": "single",
+    "options": [
+      "Agree to remind people whenever they arrive late or don't respond, since the Scrum Master ensures events are productive.",
+      "Help the team create its own working agreements and coach them to hold each other accountable as professionals.",
+      "Report repeated late arrivals to the line managers of the people involved, so that they can address it formally.",
+      "Suggest that the Product Owner addresses the behavior, since it directly affects the delivery of product value."
+    ],
+    "correct": [1],
+    "explanation": "According to the Scrum Guide, Developers hold each other accountable as professionals. Helping the team define its own working agreements and address deviations themselves strengthens self-management. A Scrum Master acting as rule enforcer (the 'Scrum police') creates dependency. Line managers and the Product Owner have no role in the team's internal agreements.",
+    "tags": ["Self-Managing Teams", "Working Agreements", "Accountability"]
+  },
+  {
+    "id": 38,
+    "category": "Developing People and Teams",
+    "question": "After a failed release, a stakeholder asks during the Sprint Review: 'Which Developer made this mistake?' What is the BEST response from the Scrum Master?",
+    "type": "single",
+    "options": [
+      "Name the Developer involved, so that the stakeholder sees the team takes responsibility for the mistake that was made.",
+      "Explain that the Scrum Team is accountable as a whole, and share what the team learned and how it is adapting.",
+      "Say that this will be discussed privately after the event, and then move quickly on to the next agenda item.",
+      "Explain that the Developers are self-managing, so the stakeholder should ask the Developers directly who did it."
+    ],
+    "correct": [1],
+    "explanation": "The entire Scrum Team is accountable for creating a valuable, useful Increment every Sprint. Blaming an individual damages psychological safety and discourages transparency. Focusing on what was learned and how the team adapts turns the failure into an empirical learning moment and maintains trust with stakeholders. Deferring or redirecting the question avoids modeling the right behavior.",
+    "tags": ["Psychological Safety", "Accountability", "Stakeholders and Customers"]
+  },
+  {
+    "id": 39,
+    "category": "Developing People and Teams",
+    "question": "A Developer asks the Scrum Master: 'Should I take the backend or the frontend part of this item?' Which reply is MOST in line with a coaching stance?",
+    "type": "single",
+    "options": [
+      "'What would help the team most to reach the Sprint Goal, and who else could you check that with?'",
+      "'Take the backend part; you have the most experience there and it will get done fastest that way.'",
+      "'Ask the Product Owner which part is more valuable, and start with the part they choose.'",
+      "'That's up to you. I can't make that decision for you, because the Developers are self-managing.'"
+    ],
+    "correct": [0],
+    "explanation": "A coaching question puts the decision back with the Developer and connects it to the Sprint Goal and to collaboration with the team. Answering directly is advising, which creates dependency. Redirecting to the Product Owner confuses accountabilities: the Developers decide how to do the work. A flat refusal is technically correct but offers no support for thinking it through.",
+    "tags": ["Coaching", "Self-Managing Teams"]
+  },
+  {
+    "id": 40,
+    "category": "Developing People and Teams",
+    "question": "The Scrum Master wants 40 stakeholders and team members to identify, within 30 minutes and with everyone involved, what currently prevents the product from delivering more value. Which approach is MOST suitable?",
+    "type": "single",
+    "options": [
+      "An open plenary discussion led by the Product Owner, with the most important points captured on a whiteboard.",
+      "A structure like 1-2-4-All, moving from individual reflection to pairs, groups of four and then the whole group.",
+      "A survey sent out in advance, with the results summarized and presented by the Scrum Master in the session.",
+      "A round in which each participant shares their own view for one minute while the others listen without reacting."
+    ],
+    "correct": [1],
+    "explanation": "1-2-4-All is a Liberating Structure designed to engage everyone simultaneously, regardless of group size, and to quickly surface and build on ideas. A plenary discussion lets a few voices dominate. A survey loses the interaction that builds shared understanding. A one-minute round for 40 people already exceeds the timebox and produces no synthesis.",
+    "tags": ["Facilitation", "Liberating Structures", "Stakeholders and Customers"]
+  },
+  {
+    "id": 41,
+    "category": "Developing People and Teams",
+    "question": "For three Sprints the Developers have missed the Sprint Goal and blame the Product Owner for 'over-ambitious goals'. In Sprint Planning, the Product Owner proposes a goal and the Developers accept it without discussion. What should the Scrum Master focus on?",
+    "type": "single",
+    "options": [
+      "Coach the Product Owner to propose smaller Sprint Goals that are based on the average velocity of the last Sprints.",
+      "Help the whole Scrum Team see that the Sprint Goal is crafted together and that Developers select work based on their capacity.",
+      "Advise the Developers to forecast fewer items, while still accepting the Sprint Goal as the Product Owner proposes it.",
+      "Use the next Retrospective to investigate why the Product Owner keeps setting unrealistic goals for the team."
+    ],
+    "correct": [1],
+    "explanation": "In Sprint Planning, the Product Owner proposes how the product could increase its value, and the whole Scrum Team collaborates to define the Sprint Goal. The Developers select the items, informed by past performance, upcoming capacity and the Definition of Done. Passive acceptance followed by blame indicates the team does not own the goal. Making the Product Owner solely responsible (options one and four) or decoupling the work from the goal misses this shared accountability.",
+    "tags": ["Sprint Goal", "Sprint Planning", "Accountability"]
+  },
+  {
+    "id": 42,
+    "category": "Developing People and Teams",
+    "question": "In Sprint Planning, the Developers keep going around in circles about which of two technical approaches to take. Both seem viable, and the timebox is running out. What is the MOST helpful facilitation move?",
+    "type": "single",
+    "options": [
+      "Ask the Product Owner to choose between the two approaches, since the Product Owner is accountable for the outcome.",
+      "Help them agree on how they will decide, for example by consent or a time-boxed spike, and make the trade-offs visible.",
+      "Make the call as Scrum Master to protect the timebox, and invite the team to revisit the decision at the Retrospective.",
+      "Extend Sprint Planning until every Developer fully agrees, because commitment to the plan matters more than the timebox."
+    ],
+    "correct": [1],
+    "explanation": "When a group is stuck, agreeing on a decision-making method is often more effective than continuing the content discussion. Consent-based decisions or a short time-boxed experiment let the team move forward while preserving ownership. The Product Owner and the Scrum Master do not decide how the Developers build the product. Ignoring the timebox does not fix the pattern.",
+    "tags": ["Facilitation", "Decision Making", "Sprint Planning"]
+  },
+  {
+    "id": 43,
+    "category": "Developing People and Teams",
+    "question": "True or False: The Scrum Master is accountable for personally removing every impediment the Developers encounter.",
+    "type": "single",
+    "options": ["True", "False"],
+    "correct": [1],
+    "explanation": "False. The Scrum Guide says the Scrum Master serves the team by causing the removal of impediments to the Scrum Team's progress. Self-managing Developers resolve many impediments themselves; the Scrum Master helps where the team cannot, especially with organizational impediments. Removing every impediment personally would create dependency.",
+    "tags": ["Impediments", "Self-Managing Teams", "Scrum Master"]
+  },
+  {
+    "id": 44,
+    "category": "Developing People and Teams",
+    "question": "The team has become very comfortable: Retrospectives are friendly, nobody challenges anyone, and improvement has stalled. Which TWO actions could the Scrum Master take to help? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "Bring in data, such as trends in defects or cycle time, to ground the conversation in evidence",
+      "Use formats that invite constructive challenge, for example asking what would guarantee failure",
+      "Propose replacing some team members to bring fresh perspectives into the team",
+      "Suggest skipping Retrospectives until a real problem shows up that is worth discussing",
+      "Ask the Product Owner to set measurable improvement targets for the team each Sprint"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "Data provides an objective starting point that makes it safer to discuss uncomfortable topics. Structures like TRIZ ('what would make this fail?') make it acceptable to name counterproductive habits with some humor. Replacing team members, skipping the event or having the Product Owner impose targets all undermine the team's ownership of its own improvement.",
+    "tags": ["Sprint Retrospective", "Facilitation", "Continuous Improvement"]
+  },
+  {
+    "id": 45,
+    "category": "Developing People and Teams",
+    "question": "Scrum.org describes several stances a Scrum Master can take, as well as stances that are commonly misunderstood. Which TWO are misunderstood stances of a Scrum Master? (Choose two)",
+    "type": "multiple",
+    "options": ["Team boss", "Scrum police", "Coach", "Facilitator", "Change agent"],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "The preferred stances include servant leader, facilitator, coach, mentor, teacher, impediment remover, change agent and manager (of the process, not the people). Misunderstood stances include team boss, Scrum police, scribe, secretary, admin, chairperson and coordinator. These replace self-management with control or reduce the Scrum Master to a supporting clerk.",
+    "tags": ["Scrum Master Stances", "Leadership Styles"]
+  },
+  {
+    "id": 46,
+    "category": "Managing Products with Agility",
+    "question": "The Scrum Team delivers a Done Increment every Sprint, yet usage data shows customers rarely use the new features. The Product Owner orders the Product Backlog mainly based on requests from internal sales staff. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Ask the Developers to focus more on technical quality, because a more polished and reliable product will increase customer adoption over time.",
+      "Help the Product Owner make value transparent, for example by validating assumptions with real users and measuring outcomes of releases.",
+      "Suggest that the Product Owner invites more sales representatives to the Sprint Review to collect richer feedback on the Increment.",
+      "Inform the product's sponsor that the Product Owner is not maximizing value, so the sponsor can decide on the next steps."
+    ],
+    "correct": [1],
+    "explanation": "Delivering Done Increments is necessary but not sufficient: output does not equal outcome. The Scrum Master serves the Product Owner by helping establish empirical product planning, such as validating assumptions with real users and measuring the outcomes of releases. Technical quality is not the problem described. More internal sales input reinforces the proxy for customer value. Escalating bypasses the coaching relationship with the Product Owner.",
+    "tags": ["Product Value", "Empiricism", "Product Owner"]
+  },
+  {
+    "id": 47,
+    "category": "Managing Products with Agility",
+    "question": "In Sprint Reviews, the Developers demonstrate each completed item while stakeholders watch politely. Afterwards, the Product Backlog never changes. Which TWO changes would BEST restore the purpose of the Sprint Review? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "Discuss what changed in the environment and collaborate on what to do next, adjusting the Product Backlog where needed",
+      "Let stakeholders try out the Increment themselves and give feedback on it during the event",
+      "Prepare a polished slide deck so that stakeholders understand the completed work better",
+      "Limit the event to the Product Owner formally accepting or rejecting each completed item",
+      "Move stakeholder feedback to a separate meeting so the Sprint Review stays within its timebox"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "The Sprint Review inspects the outcome of the Sprint and determines future adaptations. It is a working session in which the Scrum Team and stakeholders review what was accomplished and what has changed in their environment, and collaborate on what to do next; the Product Backlog may be adjusted. Hands-on use of the Increment produces real feedback. Slide decks, formal acceptance rituals or a separate feedback meeting turn the event into a presentation or gate.",
+    "tags": ["Sprint Review", "Stakeholders and Customers", "Product Backlog"]
+  },
+  {
+    "id": 48,
+    "category": "Managing Products with Agility",
+    "question": "Key stakeholders have stopped attending Sprint Reviews, saying they 'read the release notes anyway'. Which underlying problem should the Scrum Master explore with the Product Owner FIRST?",
+    "type": "single",
+    "options": [
+      "The stakeholders do not experience the Sprint Review as a place where their input influences decisions about the product.",
+      "The Sprint Review is scheduled at a time that conflicts with other recurring meetings in the stakeholders' calendars.",
+      "The release notes contain so much detail that attending the Sprint Review no longer adds anything for the stakeholders.",
+      "The stakeholders lack commitment to Scrum and need more training on the purpose of the events and their own role."
+    ],
+    "correct": [0],
+    "explanation": "If stakeholders feel the Sprint Review is a one-way presentation, a written summary is an equally good substitute. The most likely cause is that their input does not visibly influence the Product Backlog and product direction. Scheduling, release notes or training may play a part, but they don't address why attending feels pointless.",
+    "tags": ["Sprint Review", "Stakeholders and Customers"]
+  },
+  {
+    "id": 49,
+    "category": "Managing Products with Agility",
+    "question": "Stakeholders ask the Product Owner for a firm delivery date for a large, complex initiative. The Product Owner asks the Scrum Master for help. Which approach should the Scrum Master suggest?",
+    "type": "single",
+    "options": [
+      "Divide the total remaining story points by the team's average velocity and add a twenty percent buffer for unexpected risks.",
+      "Use the team's historical throughput to forecast a range with a probability, and update the forecast as more is learned.",
+      "Explain to the stakeholders that Scrum does not work with dates, and that the team will deliver the product when it is ready.",
+      "Ask the Developers to estimate every item in detail upfront, so that the delivery date can be calculated more reliably."
+    ],
+    "correct": [1],
+    "explanation": "The Scrum Master serves the Product Owner by helping establish empirical product planning for a complex environment. A probabilistic forecast based on actual data (such as throughput with Monte Carlo simulation) is honest about uncertainty and is updated as the Product Backlog and knowledge evolve. A single date with a buffer suggests false certainty. Refusing to forecast damages trust. Detailed upfront estimation adds effort without reducing uncertainty in a complex domain.",
+    "tags": ["Forecasting and Release Planning", "Empiricism", "Product Owner"]
+  },
+  {
+    "id": 50,
+    "category": "Managing Products with Agility",
+    "question": "Halfway through the Sprint, the Developers have a Done Increment that solves an urgent customer problem. Who decides whether to release it before the Sprint Review?",
+    "type": "single",
+    "options": [
+      "The Product Owner, as part of their accountability for maximizing the value of the product.",
+      "The Developers, because they are the ones who know when their work is truly Done.",
+      "The key stakeholders, who inspect the Increment together with the team at the Sprint Review.",
+      "Nobody; according to Scrum, Increments may only be released after the Sprint Review."
+    ],
+    "correct": [0],
+    "explanation": "The Product Owner is accountable for maximizing the value of the product, which includes decisions about when to release Done Increments. Increments may be delivered to stakeholders before the end of the Sprint; the Sprint Review is not a gate to releasing value. The Developers are accountable for meeting the Definition of Done, not for release decisions. Stakeholders give input, but do not decide.",
+    "tags": ["Release", "Product Owner", "Increment"]
+  },
+  {
+    "id": 51,
+    "category": "Managing Products with Agility",
+    "question": "The Product Owner of a large product asks business analysts to write and refine many of the Product Backlog items. Some stakeholders wonder whether this is allowed. What is correct?",
+    "type": "single",
+    "options": [
+      "Yes; the Product Owner may have others do this work, but the Product Owner remains accountable for it.",
+      "No; only the Product Owner personally may create and refine items on the Product Backlog.",
+      "Yes, and the business analysts then become accountable for the Product Backlog items they write.",
+      "Only if the business analysts first become Developers in the Scrum Team working on the product."
+    ],
+    "correct": [0],
+    "explanation": "The Scrum Guide states that the Product Owner may do the work of Product Backlog management or may delegate the responsibility to others. Regardless, the Product Owner remains accountable. Delegation does not transfer accountability, and those doing the work do not have to become Developers.",
+    "tags": ["Product Owner", "Product Backlog Management", "Accountabilities"]
+  },
+  {
+    "id": 52,
+    "category": "Managing Products with Agility",
+    "question": "Three department heads each insist their features are 'top priority', and approach Developers directly to push their work. What is the BEST action for the Scrum Master?",
+    "type": "single",
+    "options": [
+      "Facilitate collaboration between the Product Owner and the department heads, making trade-offs visible while ordering stays with the Product Owner.",
+      "Ask the Developers to divide their capacity equally between the three departments in every Sprint, so that no single stakeholder group feels left out.",
+      "Ask the department heads to agree on priorities among themselves first, before they bring anything to the Product Owner.",
+      "Let the Developers decide which department's request best fits the Sprint Goal and take that work into the Sprint."
+    ],
+    "correct": [0],
+    "explanation": "The Scrum Master serves the Product Owner by facilitating stakeholder collaboration as requested or needed, and serves the organization by removing barriers between stakeholders and Scrum Teams. Ordering decisions remain with the Product Owner. Splitting capacity or having stakeholders negotiate among themselves bypasses the Product Owner. Developers do not order the Product Backlog.",
+    "tags": ["Stakeholders and Customers", "Product Owner", "Product Backlog Management"]
+  },
+  {
+    "id": 53,
+    "category": "Managing Products with Agility",
+    "question": "The Product Backlog has grown to 900 items, many older than a year. The Product Owner says they 'might be needed someday'. What is the MOST important concern the Scrum Master should raise?",
+    "type": "single",
+    "options": [
+      "The size and age of the backlog reduce its transparency, making it harder to see what is most valuable toward the Product Goal.",
+      "Most tools struggle with backlogs this large, so the team should consider switching to a different tool for backlog management.",
+      "The Developers will need to spend much more refinement time to estimate all items before they can enter a Sprint.",
+      "Items that have not been touched for six months should be deleted automatically as a standard backlog hygiene rule."
+    ],
+    "correct": [0],
+    "explanation": "The Product Backlog is an emergent, ordered list of what is needed to improve the product, and the Product Owner is accountable for ensuring it is transparent, visible and understood. A huge, stale backlog hides what matters and makes the link to the Product Goal unclear. Tooling and automatic deletion rules miss the point, and not every item needs to be estimated in detail upfront.",
+    "tags": ["Product Backlog Management", "Transparency", "Product Goal"]
+  },
+  {
+    "id": 54,
+    "category": "Managing Products with Agility",
+    "question": "The Product Backlog is ordered purely by the latest stakeholder requests, and the Scrum Team cannot explain how this Sprint's work relates to any larger objective. Which element of Scrum is MOST likely missing or ineffective?",
+    "type": "single",
+    "options": [
+      "The Product Goal, the commitment of the Product Backlog",
+      "The Definition of Done, the commitment of the Increment",
+      "The Sprint Goal, the commitment of the Sprint Backlog",
+      "The Sprint Review, the event for inspecting the Increment"
+    ],
+    "correct": [0],
+    "explanation": "The Product Goal describes a future state of the product and serves as a target for the Scrum Team to plan against. It is the commitment for the Product Backlog. Without it, ordering becomes reactive and individual Sprints lack a larger direction. The Sprint Goal and Sprint Review matter too, but the symptom described (no larger objective) points to the Product Goal.",
+    "tags": ["Product Goal", "Commitments", "Product Backlog"]
+  },
+  {
+    "id": 55,
+    "category": "Managing Products with Agility",
+    "question": "In a large company, the appointed Product Owner needs approval from a business manager for every Product Backlog change. Decisions take weeks. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Make the cost of the delay transparent and work with the Product Owner and the manager on giving the Product Owner real authority.",
+      "Invite the business manager to every Sprint Planning, so that approval for Product Backlog changes can be given more quickly.",
+      "Let the Developers make Product Backlog decisions on their own while the Product Owner is still waiting for approval.",
+      "Accept the situation, because a Product Owner may report to a decision-maker who has the final say over the product."
+    ],
+    "correct": [0],
+    "explanation": "For Product Owners to succeed, the entire organization must respect their decisions. A 'proxy' Product Owner without authority slows down empiricism and value delivery. The Scrum Master serves both the Product Owner and the organization by making the impact transparent and helping establish the authority the accountability requires. The other options either work around the problem or accept it.",
+    "tags": ["Product Owner", "Organizational Impediments", "Product Value"]
+  },
+  {
+    "id": 56,
+    "category": "Managing Products with Agility",
+    "question": "At the end of the Sprint, two items are functionally complete but lack the performance testing required by the Definition of Done. A stakeholder wants to see them at the Sprint Review. What is correct?",
+    "type": "single",
+    "options": [
+      "They are not part of the Increment, cannot be presented at the Sprint Review, and return to the Product Backlog.",
+      "They can be presented as Done at the Sprint Review, because the remaining performance testing is only a minor step.",
+      "They can be released to customers if the Product Owner explicitly accepts the risk of skipping performance testing.",
+      "The Sprint is extended until the performance tests are completed, so that the items can be shown as part of the Increment."
+    ],
+    "correct": [0],
+    "explanation": "If a Product Backlog item does not meet the Definition of Done, it cannot be released or even presented at the Sprint Review. Instead, it returns to the Product Backlog for future consideration. Calling it Done or releasing it anyway undermines transparency and quality. Sprints are never extended.",
+    "tags": ["Definition of Done", "Sprint Review", "Increment"]
+  },
+  {
+    "id": 57,
+    "category": "Managing Products with Agility",
+    "question": "The Product Owner is unsure whether customers will want a new subscription model. Building the complete model would take several months. What should the Scrum Master suggest?",
+    "type": "single",
+    "options": [
+      "Formulate the idea as a hypothesis, build the smallest Increment that can test it, and decide on next steps based on evidence.",
+      "Commission an extensive market analysis first and add the subscription model to the Product Backlog only if the results are positive.",
+      "Build the complete subscription model in one go, because a partial version would give customers a bad first impression.",
+      "Ask the stakeholders to vote on whether to build the subscription model during the next Sprint Review."
+    ],
+    "correct": [0],
+    "explanation": "Empiricism means making decisions based on what is observed. Treating the idea as a hypothesis and testing it with the smallest valuable Increment reduces risk and creates evidence quickly. Long upfront analysis delays learning from real customer behavior. Building everything at once maximizes risk. Voting reflects opinions rather than evidence.",
+    "tags": ["Empiricism", "Product Value", "Hypothesis-Driven Development"]
+  },
+  {
+    "id": 58,
+    "category": "Managing Products with Agility",
+    "question": "A new Product Owner struggles to keep the Product Backlog clear enough for Sprint Planning. Which TWO actions are MOST appropriate for the Scrum Master? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "Teach techniques for splitting items and ordering them by value and risk",
+      "Help the Scrum Team understand the need for clear, concise items and involve the Developers in refinement",
+      "Take over refinement until the Product Owner has gained more experience in the role",
+      "Ask the Developers to write the items themselves so that Sprint Planning is not delayed",
+      "Advise management to replace the Product Owner with someone who has more experience"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "The Scrum Master serves the Product Owner by helping find techniques for effective Product Backlog management and by helping the Scrum Team understand the need for clear and concise Product Backlog items. Refinement is a collaborative activity with the Developers. Taking over or bypassing the Product Owner creates dependency, and asking for a replacement skips coaching altogether.",
+    "tags": ["Product Backlog Refinement", "Product Owner", "Teaching"]
+  },
+  {
+    "id": 59,
+    "category": "Managing Products with Agility",
+    "question": "The Developers tell the Product Owner that technical debt is slowing them down, but the Product Owner keeps ordering only new features. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Help the Developers make the impact visible in terms the Product Owner cares about, such as slower delivery and more defects.",
+      "Advise the Developers to quietly reserve thirty percent of every Sprint for technical debt, regardless of the Product Owner's ordering.",
+      "Ask the Product Owner to schedule one dedicated technical debt Sprint every quarter to keep the codebase in good condition.",
+      "Advise the Developers to stop raising technical debt with the Product Owner, since it is entirely their own internal concern."
+    ],
+    "correct": [0],
+    "explanation": "Technical debt reduces transparency and slows future value delivery. The Product Owner can only make good trade-offs if the impact is transparent in value terms (time to market, defect rates, ability to innovate). Hidden capacity reservations reduce transparency. Dedicated 'debt Sprints' are an anti-pattern: every Sprint should deliver a Done, valuable Increment. Keeping it from the Product Owner hides an important risk.",
+    "tags": ["Technical Debt", "Product Owner", "Transparency"]
+  },
+  {
+    "id": 60,
+    "category": "Managing Products with Agility",
+    "question": "True or False: The Sprint Review is the only moment in the Sprint at which stakeholders may give feedback on the product.",
+    "type": "single",
+    "options": ["True", "False"],
+    "correct": [1],
+    "explanation": "False. The Sprint Review is a formal opportunity to inspect and adapt with stakeholders, but Scrum does not restrict collaboration to it. The Scrum Master facilitates stakeholder collaboration as requested or needed, Increments may be released during the Sprint, and stakeholders can be involved in refinement or give feedback at any time.",
+    "tags": ["Sprint Review", "Stakeholders and Customers"]
+  },
+  {
+    "id": 61,
+    "category": "Managing Products with Agility",
+    "question": "The Product Owner also manages two other products and is rarely available during the Sprint. Developers often wait days for clarifications, and the Sprint Review keeps revealing misunderstandings about what was needed. What should the Scrum Master do FIRST?",
+    "type": "single",
+    "options": [
+      "Discuss the observed impact with the Product Owner and explore together what is preventing them from being available.",
+      "Ask the Developers to make their own assumptions and let the Product Owner reject the results at the Sprint Review.",
+      "Appoint a senior Developer as deputy Product Owner who can answer clarification questions during the Sprint.",
+      "Escalate to the Product Owner's manager and ask them to free up time in the Product Owner's calendar."
+    ],
+    "correct": [0],
+    "explanation": "Starting with a conversation about the impact respects the Product Owner and may reveal causes (too many products, unclear mandate) that need to be addressed. Working on assumptions creates waste. Appointing a deputy is not the Scrum Master's decision and blurs accountability. Escalation without first talking to the Product Owner damages the relationship.",
+    "tags": ["Product Owner", "Coaching", "Impediments"]
+  },
+  {
+    "id": 62,
+    "category": "Managing Products with Agility",
+    "question": "The Product Owner wants to find out whether recent releases actually created value. Which TWO sources of information are MOST useful? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "Usage data and changes in customer behavior after each release",
+      "Direct feedback from the users and customers of the product",
+      "The number of Product Backlog items the team completed in the Sprint",
+      "The Developers' confidence that the delivered features are useful",
+      "Whether each release went out on the originally planned date"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "exact",
+    "explanation": "Value is determined by the effect on customers and users, so outcome data (usage, behavior) and direct customer feedback are the best evidence. Completed items and on-time delivery measure output and predictability, not value. The Developers' confidence is an opinion rather than evidence.",
+    "tags": ["Product Value", "Evidence-Based Management", "Empiricism"]
+  },
+  {
+    "id": 63,
+    "category": "Managing Products with Agility",
+    "question": "A department head who attends a Sprint Review for the first time expects a polished demo followed by a formal sign-off. Afterwards, she asks the Scrum Master what the event is actually meant to be. Which TWO statements are correct according to the Scrum Guide? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "The Product Backlog may be adjusted to meet new opportunities",
+      "It is a working session, and the Scrum Team should avoid limiting it to a presentation",
+      "It is where the Product Owner formally accepts or rejects the work of the Developers",
+      "It is timeboxed to a maximum of two hours for a one-month Sprint",
+      "It replaces the need for stakeholders to interact with the team during the Sprint"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "The Sprint Review is a working session; the Scrum Team should avoid limiting it to a presentation. The Product Backlog may be adjusted to meet new opportunities. It is timeboxed to a maximum of four hours for a one-month Sprint. Scrum has no formal acceptance step: work is Done when it meets the Definition of Done. Stakeholder collaboration is not limited to the Sprint Review.",
+    "tags": ["Sprint Review", "Scrum Events"]
+  },
+  {
+    "id": 64,
+    "category": "Developing and Delivering Products Professionally",
+    "question": "Two Scrum Teams working on the same product only merge their code in the last two days of the Sprint, and integration problems regularly put the Sprint Goal at risk. Which action is MOST effective?",
+    "type": "single",
+    "options": [
+      "Create a dedicated integration team that merges and tests the combined work of both teams at the end of each Sprint.",
+      "Coach both teams toward integrating continuously into a shared mainline, supported by automated tests that run on every change.",
+      "Reserve the last three days of every Sprint for integration and stabilization so the problems can be resolved in time.",
+      "Let each team work on its own long-lived feature branch for the whole Sprint, so that the teams do not interfere with each other's work."
+    ],
+    "correct": [1],
+    "explanation": "Late integration hides problems until it is too late to adapt. Continuous integration with automated tests surfaces conflicts when they are small and cheap to fix, and keeps the product in a releasable state. A separate integration team creates hand-offs and undone work. A stabilization phase institutionalizes the problem. Long-lived branches make integration even later and harder.",
+    "tags": ["Continuous Integration", "Multiple Teams", "Managing Technical Risk"]
+  },
+  {
+    "id": 65,
+    "category": "Developing and Delivering Products Professionally",
+    "question": "A Scrum Team delivers reliably, but production defects are increasing and refactoring rarely happens. Engineering practices never come up in Retrospectives. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Bring the defect trend into the Retrospective and facilitate a discussion on whether current practices support sustainable delivery.",
+      "Introduce test-driven development and pair programming as mandatory practices for the whole team starting next Sprint.",
+      "Leave the topic alone, since engineering practices are fully the domain of the Developers and not of the Scrum Master.",
+      "Ask the Product Owner to add a dedicated 'quality improvement' item to the Sprint Backlog in each of the coming Sprints."
+    ],
+    "correct": [0],
+    "explanation": "The Scrum Master is accountable for the Scrum Team's effectiveness, which includes helping the team inspect how quality and engineering practices affect its ability to deliver. Bringing data into the Retrospective lets the Developers own the conclusion. Mandating practices removes that ownership. Ignoring the trend neglects the Scrum Master's accountability. Quality is built in through the Definition of Done and practices, not delegated to a backlog item.",
+    "tags": ["Technical Practices", "Continuous Quality", "Sprint Retrospective"]
+  },
+  {
+    "id": 66,
+    "category": "Developing and Delivering Products Professionally",
+    "question": "The Product Owner asks why the Developers keep asking for time to 'clean up the code'. In her view, customers never see the code, so it should only be done when there is nothing more valuable on the Product Backlog. Which TWO statements about technical debt should the Scrum Master help her understand? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "It reduces transparency, because the actual state of the product is worse than it appears",
+      "It slows down future delivery, because more effort is needed to change the product safely",
+      "It is a concern for the Developers only and does not need to be visible to the Product Owner",
+      "It can always be paid off later without any additional cost compared to fixing it now",
+      "It is fully prevented by having a Definition of Done in place for the product"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "Technical debt makes the product look healthier than it is (lower transparency) and increases the cost of future change (lower ability to innovate and slower time to market). It affects value, so the Product Owner needs to understand it. Debt typically accumulates 'interest'. A Definition of Done helps limit new debt but does not remove existing debt or prevent all of it.",
+    "tags": ["Technical Debt", "Transparency"]
+  },
+  {
+    "id": 67,
+    "category": "Developing and Delivering Products Professionally",
+    "question": "A Scrum Team creates Increments that meet its Definition of Done, but every release still requires a two-week 'stabilization phase' for security and performance testing. What does this MOST likely indicate?",
+    "type": "single",
+    "options": [
+      "The Definition of Done does not cover everything needed for a usable Increment, so undone work accumulates until the release.",
+      "The team should plan a dedicated stabilization Sprint before every release, so that this work is visible in the plan.",
+      "The organization's testing department is understaffed and needs more people to keep up with the Scrum Team's pace.",
+      "This is normal for complex products, and as long as the stabilization phase is predictable there is nothing to fix."
+    ],
+    "correct": [0],
+    "explanation": "Each Increment should be usable and, if the Product Owner decides, releasable. If significant work remains after 'Done', the Definition of Done is too weak and undone work builds up, hiding risk and delaying feedback. The Scrum Team should strengthen the Definition of Done over time. Stabilization Sprints and accepting the phase as normal institutionalize the problem, and adding testers elsewhere keeps the hand-off.",
+    "tags": ["Definition of Done", "Undone Work", "Release"]
+  },
+  {
+    "id": 68,
+    "category": "Developing and Delivering Products Professionally",
+    "question": "True or False: As soon as a Product Backlog item meets its acceptance criteria, it is Done.",
+    "type": "single",
+    "options": ["True", "False"],
+    "correct": [1],
+    "explanation": "False. An item is Done when it meets the Definition of Done, which is a formal description of the state of the Increment when it meets the quality measures required for the product. Acceptance criteria describe item-specific functionality; the Definition of Done applies to all items and covers quality aspects such as testing, security and documentation.",
+    "tags": ["Definition of Done", "Acceptance Criteria"]
+  },
+  {
+    "id": 69,
+    "category": "Developing and Delivering Products Professionally",
+    "question": "Releases happen only once a quarter because deployment is manual and risky. The Product Owner wants to release more often to get faster feedback. Which TWO practices would help MOST? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "Automate the build, test and deployment pipeline",
+      "Separate deploying code from releasing features, for example with feature toggles",
+      "Lengthen the Sprints so that more work fits into each release",
+      "Add a manual approval step by the operations team for every change",
+      "Bundle more features into each release to reduce the number of deployments"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "Automation makes deployments repeatable and low-risk, which makes frequent releases possible. Decoupling deployment from release lets the team deploy continuously while the Product Owner decides when features become visible. Longer Sprints, extra manual approvals and bigger batches all increase risk and slow down feedback.",
+    "tags": ["Continuous Delivery", "DevOps", "Release"]
+  },
+  {
+    "id": 70,
+    "category": "Developing and Delivering Products Professionally",
+    "question": "Halfway through the Sprint, customer support reports a critical production defect that blocks a large customer group. Fixing it would consume most of the Developers' remaining capacity and put the Sprint Goal at risk. What should happen?",
+    "type": "single",
+    "options": [
+      "The Developers fix it immediately and tell the Product Owner afterwards, since the quality of the product is their own responsibility.",
+      "The Developers make the defect transparent and work with the Product Owner on how to handle it, renegotiating Sprint scope if needed.",
+      "The defect goes onto the Product Backlog and is handled in the next Sprint, because changes that endanger the Sprint Goal are not allowed.",
+      "The Scrum Master decides whether the defect is more important than the Sprint Goal and informs the Scrum Team about the decision."
+    ],
+    "correct": [1],
+    "explanation": "The Product Owner is accountable for maximizing value and the Developers own the Sprint plan. Making the defect transparent and deciding together allows the Scrum Team to weigh it against the Sprint Goal, renegotiate scope, or in extreme cases let the Product Owner consider cancelling. Acting without the Product Owner bypasses their accountability. Mechanically deferring a critical defect ignores value. The Scrum Master does not make product decisions.",
+    "tags": ["Defects", "Sprint Goal", "Product Owner"]
+  },
+  {
+    "id": 71,
+    "category": "Developing and Delivering Products Professionally",
+    "question": "The Scrum Team wants to add automated performance tests to its Definition of Done. This will initially reduce how much work they can complete per Sprint. What should the Scrum Master advise?",
+    "type": "single",
+    "options": [
+      "Wait until after the current release, so that the strengthened Definition of Done does not affect the forecast that stakeholders rely on.",
+      "Support it: a stronger Definition of Done improves quality and transparency, and the trade-off should be visible to stakeholders.",
+      "Get the Product Owner's approval first, because the Product Owner is the one who owns the team's Definition of Done.",
+      "Add performance testing as a separate Product Backlog item instead of including it in the team's Definition of Done."
+    ],
+    "correct": [1],
+    "explanation": "The Scrum Team creates the Definition of Done appropriate for the product. Strengthening it increases quality and transparency, and the Scrum Team should be open about the effect on short-term throughput. Postponing keeps the risk hidden longer. The Definition of Done is not owned by the Product Owner alone. A separate item would make performance testing optional instead of a quality standard.",
+    "tags": ["Definition of Done", "Continuous Quality"]
+  },
+  {
+    "id": 72,
+    "category": "Developing and Delivering Products Professionally",
+    "question": "Before the first Sprint of a new product, the enterprise architect proposes spending three months on a complete architecture design, because 'changing the architecture later will be far too expensive'. What should the Scrum Master advise?",
+    "type": "single",
+    "options": [
+      "Accept the plan, since a stable and complete architecture is a prerequisite for a Scrum Team to start delivering.",
+      "Use a 'Sprint Zero' for the architecture design and start with regular Sprints once the design is finalized.",
+      "Let the architecture emerge while delivering Done Increments, with just enough upfront thinking to address major risks.",
+      "Skip architecture work entirely, since Scrum Teams only design what they need for the current Sprint."
+    ],
+    "correct": [2],
+    "explanation": "In complex domains, architecture is validated by building working Increments and learning from them. A small amount of upfront thinking about major risks is sensible, but the architecture evolves through the Sprints. Long upfront design delays feedback. 'Sprint Zero' is not a Scrum concept: every Sprint should produce a usable Increment. Ignoring architecture altogether leads to costly rework.",
+    "tags": ["Emergent Architecture", "Empiricism", "Managing Technical Risk"]
+  },
+  {
+    "id": 73,
+    "category": "Developing and Delivering Products Professionally",
+    "question": "A Scrum Team using Kanban practices sees many items 'in progress' and long cycle times. Which TWO actions are MOST likely to improve flow? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "Limit work in progress so items are finished before new ones are started",
+      "Inspect work item age during the Daily Scrum and act on items that are aging",
+      "Start more items in parallel so that no Developer is ever waiting for work",
+      "Lengthen the Sprint so items have more time to finish within a single Sprint",
+      "Give each Developer their own column on the board for their personal work"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "The Kanban Guide for Scrum Teams describes limiting work in progress and inspecting flow metrics such as work item age, cycle time and throughput. Limiting WIP reduces multitasking and shortens cycle time; paying attention to aging items during the Daily Scrum allows early action. Starting more work, longer Sprints and individual columns all increase WIP and reduce collaboration.",
+    "tags": ["Flow", "Kanban", "Daily Scrum"]
+  },
+  {
+    "id": 74,
+    "category": "Developing and Delivering Products Professionally",
+    "question": "Near the end of the Sprint, the Developers realize they can only meet the Sprint Goal by skipping automated tests that the Definition of Done requires. The Product Owner says the goal is crucial. What should happen?",
+    "type": "single",
+    "options": [
+      "Skip the tests this one time and add a technical debt item to the Product Backlog to write them in the next Sprint.",
+      "Lower the Definition of Done for this Sprint only, as long as the whole Scrum Team agrees to the temporary change and makes it transparent.",
+      "Quality does not decrease: the Developers and Product Owner adapt the scope, and if necessary accept that the goal is missed.",
+      "Extend the Sprint by two days so that the Developers can still complete the tests and meet the Sprint Goal in full."
+    ],
+    "correct": [2],
+    "explanation": "The Scrum Guide states that during the Sprint, quality does not decrease. Skipping tests or lowering the Definition of Done creates undone work and false transparency. The Developers and Product Owner can renegotiate scope; if the goal cannot be met with Done work, that is valuable information to inspect in the Sprint Review and Retrospective. Sprints are never extended.",
+    "tags": ["Definition of Done", "Sprint Goal", "Continuous Quality"]
+  },
+  {
+    "id": 75,
+    "category": "Developing and Delivering Products Professionally",
+    "question": "A Scrum Team wants to know whether the quality of their product is improving over time. Which TWO indicators are MOST informative? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "The trend in defects that are found after release",
+      "The time needed to safely deploy a change to production",
+      "The number of story points completed in each Sprint",
+      "The number of lines of code written per Developer",
+      "The total number of hours spent on manual testing"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "Escaped defects show how well quality is built in, and the effort and time to safely deploy a change reflects technical health and the ability to deliver. Story points and lines of code measure output, not quality, and can easily be gamed. Hours spent on manual testing say more about the process than about the resulting quality.",
+    "tags": ["Continuous Quality", "Metrics", "Evidence-Based Management"]
+  },
+  {
+    "id": 76,
+    "category": "Developing and Delivering Products Professionally",
+    "question": "The Developers want to try mob programming for one Sprint. A manager worries this will reduce productivity and asks the Scrum Master to stop it. What is the BEST response?",
+    "type": "single",
+    "options": [
+      "Ask the manager to formally approve the experiment first, because they are responsible for the productivity of the people involved.",
+      "Ask the Product Owner to decide, since a change in working practices may affect how much value is delivered in the Sprint.",
+      "Explain that the Developers decide how they turn Product Backlog items into Increments, and offer to make the results transparent.",
+      "Postpone the experiment until the team has productivity metrics in place, so the before-and-after impact can be measured."
+    ],
+    "correct": [2],
+    "explanation": "The Developers are self-managing: they decide how to turn Product Backlog items into Increments of value. The Scrum Master protects that space while addressing the manager's underlying concern through transparency about the experiment's results. Requiring approval from the manager or Product Owner undermines self-management. Waiting for metrics delays learning.",
+    "tags": ["Self-Managing Teams", "Technical Practices", "Empiricism"]
+  },
+  {
+    "id": 77,
+    "category": "Developing and Delivering Products Professionally",
+    "question": "Over several months, the share of capacity the team spends on new features drops, while time spent on defects and maintenance keeps growing. Which Evidence-Based Management Key Value Area does this MOST directly affect, and what is a likely cause?",
+    "type": "single",
+    "options": [
+      "Current Value: customers are becoming less satisfied with the product because new features arrive more slowly than before.",
+      "Ability to Innovate: accumulating technical debt is consuming more and more of the capacity available for new value.",
+      "Time to Market: the release pipeline has become too slow, so features take longer to reach customers after they are built.",
+      "Unrealized Value: the market opportunity for the product is shrinking, so there is less demand for new features."
+    ],
+    "correct": [1],
+    "explanation": "Ability to Innovate (A2I) reflects the effectiveness of an organization in delivering new capabilities. Indicators include the share of effort spent on new features versus maintenance, defect trends and technical debt. A growing maintenance burden caused by technical debt is a classic A2I problem. The other KVAs may be affected later, but they are not what the described signal measures most directly.",
+    "tags": ["Evidence-Based Management", "Ability to Innovate", "Technical Debt"]
+  },
+  {
+    "id": 78,
+    "category": "Developing and Delivering Products Professionally",
+    "question": "A Scrum Team's Definition of Done only says 'code reviewed and merged'. Testing and documentation happen later in a separate release phase. The Developers ask why they should invest effort in strengthening it. Which TWO are the MOST important benefits of a strong Definition of Done? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "It creates transparency by giving everyone a shared understanding of what work was completed as part of the Increment",
+      "It reduces the risk of undone work accumulating, which would otherwise have to be finished before a release",
+      "It guarantees that the Increment is valuable to customers once it is released",
+      "It allows the Product Owner to skip refinement, since quality is already defined",
+      "It removes the need for item-specific acceptance criteria on Product Backlog items"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "exact",
+    "explanation": "The Definition of Done creates transparency by providing everyone a shared understanding of what work was completed as part of the Increment, and it keeps the Increment in a usable state so undone work does not pile up. It says nothing about whether the Increment is valuable to customers, does not replace refinement, and complements rather than replaces acceptance criteria.",
+    "tags": ["Definition of Done", "Transparency", "Commitments"]
+  },
+  {
+    "id": 79,
+    "category": "Evolving the Agile Organization",
+    "question": "A manager asks the Scrum Master for a weekly report on the individual productivity of each Developer, such as the number of items and story points completed per person, to prepare for annual reviews. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Provide the report but anonymize the names, so that the manager gets the data without it undermining the team.",
+      "Understand what the manager needs to know, and offer transparency at team and product level, such as progress toward goals.",
+      "Refuse the request and explain to the manager that Scrum explicitly forbids measuring the performance of individuals.",
+      "Ask each Developer to send their own weekly report to the manager, so the Scrum Master does not become a go-between."
+    ],
+    "correct": [1],
+    "explanation": "Behind the request is usually a legitimate need for insight or confidence. The Scrum Master explores that need and offers alternatives that support empiricism and self-management, such as the Sprint Review, progress toward the Product Goal and outcome measures. Individual productivity reporting, anonymized or not, undermines team accountability. A flat refusal based on 'Scrum forbids it' damages the relationship and does not address the need.",
+    "tags": ["Organizational Design and Culture", "Self-Managing Teams", "Transparency"]
+  },
+  {
+    "id": 80,
+    "category": "Evolving the Agile Organization",
+    "question": "Developers in a Scrum Team also receive tasks directly from their functional managers, causing frequent context switching. The team raised this in the Retrospective. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Tell the Developers to politely decline all work that comes directly from their functional managers from now on.",
+      "Ask the Product Owner to reserve a fixed share of each Sprint for work from the functional managers.",
+      "Make the impact visible to the functional managers and work with them on routing work through the Product Owner.",
+      "Accept it as an organizational reality and help the team set smaller Sprint Goals to absorb the extra work."
+    ],
+    "correct": [2],
+    "explanation": "Work that bypasses the Product Backlog undermines transparency, the Product Owner's accountability for value, and the team's focus. This is an organizational impediment: the Scrum Master works with the managers, making the impact transparent and helping them channel their needs through the Product Owner. Telling Developers to refuse creates conflict without addressing the cause. A fixed reservation or smaller goals institutionalize the problem.",
+    "tags": ["Organizational Impediments", "Product Backlog Management", "Focus"]
+  },
+  {
+    "id": 81,
+    "category": "Evolving the Agile Organization",
+    "question": "Slow environment provisioning by another department has hurt the team for several Sprints. The Scrum Master has raised it informally without result. What is the BEST next step?",
+    "type": "single",
+    "options": [
+      "Ask the Developers to build and maintain their own environments, so that they no longer depend on the other department.",
+      "Gather evidence of the impact, such as delays and cost, and work with the relevant leaders on a structural solution.",
+      "Accept the delay as a given and make sure the team plans around it explicitly in every Sprint Planning from now on.",
+      "Raise the issue at the next Sprint Review, so that stakeholders can put pressure on the other department to change."
+    ],
+    "correct": [1],
+    "explanation": "Organizational impediments often require the Scrum Master to work at the organizational level. Evidence of impact (lead times, waiting, cost of delay) makes the problem tangible for leaders and invites collaboration on a structural fix. Building a workaround can be a short-term option but may create new problems and leaves the organizational issue unresolved. Accepting it is passive. Using the Sprint Review to create pressure is unlikely to build the cooperation needed.",
+    "tags": ["Organizational Impediments", "Change Agent", "Evidence-Based Management"]
+  },
+  {
+    "id": 82,
+    "category": "Evolving the Agile Organization",
+    "question": "Leadership wants to introduce a scaling framework across 12 teams. Many of these teams still struggle to create a Done Increment every Sprint. What should the Scrum Master advise?",
+    "type": "single",
+    "options": [
+      "Refuse to take part in the initiative until all teams are mature enough to work together in a scaled setup.",
+      "Implement the scaling framework fully and at once, because the alignment between the teams will help them mature faster together.",
+      "Help leadership see that scaling builds on teams delivering Done Increments, and start there while scaling only where needed.",
+      "Let each team decide independently whether to join the scaling framework, so that adoption is voluntary."
+    ],
+    "correct": [2],
+    "explanation": "Scaling multiplies whatever is already there: if teams cannot produce Done Increments, scaling multiplies undone work and dependencies. The Scrum Master engages constructively, uses evidence about current capability and helps leadership focus on the foundations, adding scaling practices only where real dependencies exist. Refusing, big-bang adoption, or leaving it to each team are all less effective.",
+    "tags": ["Scaling", "Change Agent", "Definition of Done"]
+  },
+  {
+    "id": 83,
+    "category": "Evolving the Agile Organization",
+    "question": "The yearly bonus system rewards individual achievements. The Scrum Master notices Developers avoiding pairing and not helping each other. What is the BEST action?",
+    "type": "single",
+    "options": [
+      "Tell the Developers that helping each other is more important than their individual bonus, and ask them to act on that.",
+      "Make the effect transparent to HR and leadership and work with them on approaches that reward team outcomes and collaboration.",
+      "Set up a separate team reward from the team's own budget, to compensate for the negative effects of the individual bonus system on collaboration.",
+      "Accept the situation, because HR policies fall outside the accountability of the Scrum Master and the Scrum Team."
+    ],
+    "correct": [1],
+    "explanation": "Incentive systems shape behavior. When they conflict with collaboration and shared accountability, this is a systemic impediment that the Scrum Master addresses at the organizational level, by creating transparency and helping leaders and HR find alternatives. Appealing to the team ignores the system. A shadow reward is a workaround. The Scrum Master serves the organization, so HR policies affecting Scrum Teams are within their concern.",
+    "tags": ["Organizational Design and Culture", "Incentives", "Change Agent"]
+  },
+  {
+    "id": 84,
+    "category": "Evolving the Agile Organization",
+    "question": "The organization funds work with fixed annual budgets and fixed scope per project. The Scrum Team struggles to adapt its plans based on what it learns. What is the BEST long-term approach?",
+    "type": "single",
+    "options": [
+      "Help the Developers estimate the annual scope more accurately, so that the fixed annual budgets become a better fit for the actual work that is needed.",
+      "Shield the Scrum Team from the annual planning cycle entirely, so that it can work empirically without interference.",
+      "Advocate a single large reorganization in which the whole organization switches to Scrum at the same moment.",
+      "Help leaders experience empiricism, for example by funding products instead of fixed scope and reviewing investments based on evidence."
+    ],
+    "correct": [3],
+    "explanation": "Fixed scope and annual budgets assume predictability that complex work does not have. The Scrum Master helps leaders move toward empirical funding, such as funding a product or Product Goal and frequently inspecting outcomes to decide on further investment. Better estimates do not remove uncertainty. Shielding the team avoids the needed organizational change. A big-bang reorganization is rarely effective.",
+    "tags": ["Empiricism", "Organizational Design and Culture", "Funding"]
+  },
+  {
+    "id": 85,
+    "category": "Evolving the Agile Organization",
+    "question": "The organization has separate front-end, back-end and database teams. Every customer feature requires all three teams, causing long waiting times. What should the Scrum Master advocate?",
+    "type": "single",
+    "options": [
+      "Add a coordinator role that tracks and manages the dependencies between the three component teams on each feature.",
+      "Ask the Product Owner to write Product Backlog items that each fit entirely within the scope of a single component team.",
+      "Move toward cross-functional teams that can deliver end-to-end customer value, if necessary step by step.",
+      "Introduce a weekly synchronization meeting between the three teams to reduce the waiting time between their hand-offs."
+    ],
+    "correct": [2],
+    "explanation": "Scrum Teams are cross-functional, meaning they have all the skills necessary to create value each Sprint. Component teams create hand-offs, waiting and diluted accountability for outcomes. Reorganizing toward feature teams addresses the root cause. Coordinators and sync meetings manage the symptoms. Component-sized items rarely represent customer value.",
+    "tags": ["Cross-Functional Teams", "Organizational Design and Culture"]
+  },
+  {
+    "id": 86,
+    "category": "Evolving the Agile Organization",
+    "question": "A director who sponsors the Scrum adoption asks the Scrum Master to describe how the Scrum Master role contributes beyond the team, because she wants to decide whether to invest in more Scrum Masters. Which THREE are ways in which the Scrum Master serves the organization, according to the Scrum Guide? (Choose three)",
+    "type": "multiple",
+    "options": [
+      "Leading, training and coaching the organization in its Scrum adoption",
+      "Planning and advising Scrum implementations within the organization",
+      "Removing barriers between stakeholders and Scrum Teams",
+      "Reporting the performance of Scrum Teams to management",
+      "Ordering the Product Backlog when stakeholders cannot agree",
+      "Defining a common Definition of Done for all teams in the organization"
+    ],
+    "correct": [0, 1, 2],
+    "selectCount": 3,
+    "scoring": "partial",
+    "explanation": "The Scrum Guide lists: leading, training and coaching the organization in its Scrum adoption; planning and advising Scrum implementations within the organization; helping employees and stakeholders understand and enact an empirical approach for complex work; and removing barriers between stakeholders and Scrum Teams. Reporting on performance, ordering the Product Backlog and defining the Definition of Done are not Scrum Master accountabilities.",
+    "tags": ["Change Agent", "Scrum Master", "Accountabilities"]
+  },
+  {
+    "id": 87,
+    "category": "Evolving the Agile Organization",
+    "question": "Management asks the Scrum Master to show that Scrum is delivering value. The only metric currently tracked is velocity. Which TWO suggestions are MOST useful? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "Measure outcomes, such as customer satisfaction or usage of released features",
+      "Measure how quickly the organization can deliver and learn, such as lead time from idea to customer",
+      "Show how the team's velocity has increased since it started working with Scrum",
+      "Compare the velocity of different teams to identify the best-performing ones",
+      "Count the number of Product Backlog items completed per quarter by each team"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "Evidence-Based Management focuses on value (Current Value, Unrealized Value) and on the capability to deliver it (Time to Market, Ability to Innovate). Customer outcomes and lead time are examples. Velocity and item counts measure output, not value; they are easily inflated, and comparing velocity between teams is meaningless because each team sizes differently.",
+    "tags": ["Evidence-Based Management", "Product Value", "Metrics"]
+  },
+  {
+    "id": 88,
+    "category": "Evolving the Agile Organization",
+    "question": "In Evidence-Based Management, which Key Value Area measures the potential future value that could be realized if the organization could perfectly meet the needs of all potential customers?",
+    "type": "single",
+    "options": ["Current Value", "Time to Market", "Unrealized Value", "Ability to Innovate"],
+    "correct": [2],
+    "explanation": "Unrealized Value reveals the potential future value that could be realized if the organization could meet the needs of all potential customers or users. Current Value reveals the value the product delivers today; Time to Market expresses how quickly the organization can deliver new capabilities and learn; Ability to Innovate expresses its effectiveness in delivering new capabilities.",
+    "tags": ["Evidence-Based Management", "Unrealized Value"]
+  },
+  {
+    "id": 89,
+    "category": "Evolving the Agile Organization",
+    "question": "Leadership wants to introduce Evidence-Based Management and attach team bonuses to targets on its metrics. What should the Scrum Master advise?",
+    "type": "single",
+    "options": [
+      "Proceed with the plan, as long as the targets are agreed with each team upfront and are reviewed together every quarter.",
+      "Use only Current Value measures for the targets, because those measures reflect the value customers experience.",
+      "Explain that EBM measures help the organization inspect and adapt toward goals; tying them to bonuses invites gaming.",
+      "Proceed with the plan, but keep the specific targets hidden from the teams to prevent them from gaming the metrics."
+    ],
+    "correct": [2],
+    "explanation": "EBM uses measures to inform decisions and guide experiments toward goals, not to judge or reward teams. When measures become targets with rewards attached, people optimize the number rather than the outcome, and transparency suffers. Limiting targets to Current Value or hiding them does not solve this; secret targets also destroy transparency.",
+    "tags": ["Evidence-Based Management", "Incentives", "Transparency"]
+  },
+  {
+    "id": 90,
+    "category": "Evolving the Agile Organization",
+    "question": "The Product Owner must decide whether to invest in a significant new capability for an unserved market segment, or improve an existing feature that current customers complain about. Which TWO Key Value Areas are MOST relevant for this decision? (Choose two)",
+    "type": "multiple",
+    "options": ["Time to Market", "Current Value", "Unrealized Value", "Ability to Innovate"],
+    "correct": [1, 2],
+    "selectCount": 2,
+    "scoring": "exact",
+    "explanation": "The decision compares improving value for existing customers (Current Value, for example satisfaction and usage) with capturing value not yet realized in an unserved segment (Unrealized Value, for example market share and satisfaction gap). Time to Market and Ability to Innovate describe the organization's capability to deliver; they matter for how fast either option can be achieved, but not primarily for which option has more value.",
+    "tags": ["Evidence-Based Management", "Current Value", "Unrealized Value"]
+  },
+  {
+    "id": 91,
+    "category": "Evolving the Agile Organization",
+    "question": "After the move to Scrum, a team lead in IT whose role no longer includes assigning work feels lost. He still checks the Sprint Backlog daily and asks Developers for updates 'just to stay informed'. He asks the Scrum Master for advice on his future role. What is the BEST approach?",
+    "type": "single",
+    "options": [
+      "Advise him to step back completely, because self-managing Scrum Teams no longer need any form of management.",
+      "Help him discover how he can add value by growing people, improving the system and removing organizational obstacles.",
+      "Suggest that he becomes the Scrum Master of a second team, so he can keep using his knowledge of the people.",
+      "Agree that he keeps a daily update, but ask him to collect it in the Daily Scrum so that it costs the team less time."
+    ],
+    "correct": [1],
+    "explanation": "The agile manager shifts from directing work to creating the environment for self-managing teams: developing people, improving the system of work, removing organizational impediments and sharing vision. Stepping away completely ignores the value managers can add. Becoming Scrum Master is not a goal in itself and the stance of controlling work would remain. Turning the Daily Scrum into a status meeting undermines its purpose.",
+    "tags": ["Leadership Styles", "Organizational Design and Culture", "Self-Managing Teams"]
+  },
+  {
+    "id": 92,
+    "category": "Evolving the Agile Organization",
+    "question": "An organization with five Scrum Teams on one product adopts Nexus. During the kickoff, people disagree about what the Nexus Integration Team does; some think it is a separate integration department. Which TWO statements are correct according to the Nexus Guide? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "It is accountable for ensuring that a Done Integrated Increment is produced at least once every Sprint",
+      "It consists of the Product Owner, a Scrum Master and Nexus Integration Team Members",
+      "It performs all integration work so the Scrum Teams can focus fully on feature development",
+      "Its members are never allowed to be members of the individual Scrum Teams in the Nexus",
+      "It replaces the Sprint Retrospectives of the individual Scrum Teams in the Nexus"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "The Nexus Integration Team is accountable for ensuring that a Done Integrated Increment is produced at least once every Sprint. It consists of the Product Owner, a Scrum Master and Nexus Integration Team Members. The Scrum Teams do the integration work; the Nexus Integration Team provides focus, coaching and helps surface dependencies. Its members are often also members of Scrum Teams. Individual Scrum Teams still hold their own Retrospectives.",
+    "tags": ["Nexus", "Scaling", "Multiple Teams"]
+  },
+  {
+    "id": 93,
+    "category": "Evolving the Agile Organization",
+    "question": "True or False: In a Nexus, the Nexus Sprint Review replaces the individual Scrum Team Sprint Reviews.",
+    "type": "single",
+    "options": ["True", "False"],
+    "correct": [0],
+    "explanation": "True. The Nexus Guide states that the Nexus Sprint Review is held at the end of the Sprint to provide feedback on the Done Integrated Increment, and that it replaces individual Scrum Team Sprint Reviews, because the entire Integrated Increment is the focus for capturing stakeholder feedback.",
+    "tags": ["Nexus", "Sprint Review", "Scaling"]
+  },
+  {
+    "id": 94,
+    "category": "Evolving the Agile Organization",
+    "question": "A line manager asks the Scrum Master what their role is now that the Scrum Teams in their department are self-managing. What is the BEST answer?",
+    "type": "single",
+    "options": [
+      "Assign work to the Scrum Teams based on business priorities, so that the teams can concentrate fully on delivery work.",
+      "There is no longer any role for line managers once an organization adopts Scrum and self-managing teams.",
+      "Act as the Product Owner for each team in the department, since the line manager knows the business best.",
+      "Create an environment where teams can succeed: remove systemic impediments, develop people and clarify direction."
+    ],
+    "correct": [3],
+    "explanation": "In organizations using Scrum, managers support teams by shaping the environment: removing systemic impediments, developing people's skills and careers, clarifying strategy and goals, and supporting the Scrum adoption. Assigning work bypasses the Product Owner and the Developers' self-management. Saying there is no role creates resistance. Combining the line manager and Product Owner role for several teams creates conflicts of interest and overload.",
+    "tags": ["Leadership Styles", "Organizational Design and Culture", "Self-Managing Teams"]
+  },
+  {
+    "id": 95,
+    "category": "Evolving the Agile Organization",
+    "question": "Two months into a Scrum adoption, a senior manager tells the Scrum Master that 'Scrum is not working here': there is no documentation, no planning beyond the Sprint, and architecture is ignored. Teams have indeed stopped writing any documentation 'because that is agile'. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Explain that Scrum allows documentation, planning and architecture as far as they add value, and help teams make these choices transparent.",
+      "Defend the teams, because working software matters more than documentation, and the manager simply needs more time to get used to the new way of working.",
+      "Suggest temporarily adding a separate documentation and architecture phase until the adoption has matured enough to work without one.",
+      "Ask the manager to attend a Scrum training first, because the complaint shows that the manager does not yet understand the framework."
+    ],
+    "correct": [0],
+    "explanation": "Common Scrum myths include 'no documentation', 'no planning' and 'no architecture'. Scrum does not forbid any of them; teams decide what is needed, for example in the Definition of Done and through Product Backlog items, and keep it transparent. The manager's concern partly points to a real problem. Defending the teams or sending the manager to training dismisses it, and adding a separate phase reintroduces sequential work.",
+    "tags": ["Change Resistance", "Organizational Design and Culture", "Change Agent"]
+  },
+  {
+    "id": 96,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "During Sprint Planning, the Developers forecast work they privately consider unrealistic, because the Product Owner promised a date to stakeholders. In the middle of the Sprint, they quietly mark half-finished items as Done to make the board look good. Which Scrum Values are MOST clearly being lost here? (Choose two)",
+    "type": "multiple",
+    "options": [
+      "Courage, because the Developers avoid raising concerns about an unrealistic forecast",
+      "Openness, because the actual state of the work is hidden from the rest of the Scrum Team",
+      "Focus, because the Developers work on too many items at the same time to meet the date",
+      "Respect, because the Product Owner does not respect the Developers' expertise on the work",
+      "Commitment, because the Developers did not do everything they could to meet the forecast"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "scoring": "partial",
+    "explanation": "Courage is needed to raise the unrealistic forecast and to do the right thing under pressure. Openness requires the Scrum Team to be open about the work and its challenges; marking unfinished items as Done hides the actual state and destroys transparency. Focus, respect and commitment may also be affected, but the scenario most directly shows a lack of courage and openness. Commitment in Scrum is about committing to goals and supporting each other, not delivering every forecast item at any cost.",
+    "tags": ["Scrum Values", "Transparency", "Sprint Planning"]
+  },
+  {
+    "id": 97,
+    "category": "Understanding and Applying the Scrum Framework",
+    "question": "In the Daily Scrum, a Developer mentions she has been blocked for two days because a test environment keeps failing. Another Developer suggests: 'Let's put this on the list for the Sprint Retrospective, so we can fix it properly.' The Scrum Master is present. What is the BEST response?",
+    "type": "single",
+    "options": [
+      "Agree, because the Sprint Retrospective is the event where the Scrum Team plans improvements to its tools, processes and way of working together.",
+      "Encourage the Developers to adapt their plan now and to address the blocker right away, inviting help after the Daily Scrum if needed.",
+      "Note it as an impediment and resolve it personally after the Daily Scrum, so the Developers can stay focused on the Sprint Goal.",
+      "Suggest raising it with the Product Owner first, because the blocker might affect the scope of the Sprint and the Sprint Goal."
+    ],
+    "correct": [1],
+    "explanation": "The Daily Scrum is for inspecting progress toward the Sprint Goal and adapting the Sprint Backlog as necessary. Waiting for the Retrospective delays a fix that blocks progress now; improvement can happen at any time. The Developers are self-managing, so the Scrum Master encourages them to act rather than taking over, although the Scrum Master can help remove impediments that are beyond the team's reach. The Product Owner only needs to be involved if scope or the Sprint Goal is affected.",
+    "tags": ["Daily Scrum", "Impediments", "Self-Managing Teams"]
+  },
+  {
+    "id": 98,
+    "category": "Developing People and Teams",
+    "question": "A Scrum Master who has just started with a new team asks a more experienced Scrum Master for help. She struggles with Developers who expect her to tell them what to do and asks: 'Just tell me what to say to them.' The experienced Scrum Master wants to act as a mentor. What is the BEST approach?",
+    "type": "single",
+    "options": [
+      "Give her a set of phrases she can use in the next Daily Scrum, so she quickly builds credibility with the Developers.",
+      "Attend her team's events and take over the facilitation for a few Sprints, so that she can learn by watching it done well.",
+      "Share relevant experiences and approaches, and help her reflect on what could work in her situation and why.",
+      "Ask only open questions, because giving any advice would prevent her from finding her own way and from growing as a Scrum Master."
+    ],
+    "correct": [2],
+    "explanation": "A mentor transfers knowledge and experience in a specific domain while helping the mentee develop their own judgment. Ready-made phrases do not build understanding. Taking over the facilitation creates dependency. Asking only open questions is a pure coaching stance and withholds the experience that she explicitly asks for. Mentoring combines sharing experience with reflection.",
+    "tags": ["Coaching", "Mentoring", "Scrum Master Stances"]
+  },
+  {
+    "id": 99,
+    "category": "Managing Products with Agility",
+    "question": "The Product Owner spends most of her time writing detailed Product Backlog items and acceptance criteria for the Developers, and says she has no time to talk with customers or to work on the product vision. Stakeholders complain that the product lacks direction. What should the Scrum Master do?",
+    "type": "single",
+    "options": [
+      "Help her see the value of focusing on vision and customers, and explore with the Developers how they can take on more of the item writing.",
+      "Offer to write the Product Backlog items for her during the next Sprints, so that she has time for the customers and the vision.",
+      "Advise the stakeholders to agree on a product direction among themselves and to present it to the Product Owner at the next Sprint Review.",
+      "Suggest that the organization appoints a business analyst to write the Product Backlog items, so she can be a full-time product visionary."
+    ],
+    "correct": [0],
+    "explanation": "A Product Owner who acts mainly as a 'story writer' or 'clerk' neglects stances such as visionary, customer representative and experimenter. The Product Owner may have others do backlog work while remaining accountable, and the Developers often co-create items during refinement. The Scrum Master taking over item writing stretches beyond the role and does not build the team's capability. Letting stakeholders set direction removes the Product Owner's accountability. Hiring an analyst may help, but it is not the first step and it adds a hand-off.",
+    "tags": ["Product Owner", "Product Owner Stances", "Product Backlog Management"]
+  },
+  {
+    "id": 100,
+    "category": "Developing and Delivering Products Professionally",
+    "question": "In code reviews, a senior Developer often rejects changes with sharp comments, and two junior Developers have started to avoid touching 'his' parts of the code. Defects in those parts are taking longer to fix because only he understands them. What is the BEST action for the Scrum Master?",
+    "type": "single",
+    "options": [
+      "Ask the senior Developer to review only code that touches his own parts, so the junior Developers can work more freely elsewhere.",
+      "Suggest that the team replaces code reviews with automated tests, because the reviews are causing conflict and slowing down delivery.",
+      "Help the team reflect on collective code ownership and how they give feedback, for example by trying pair programming or team review agreements.",
+      "Let the junior Developers bring the problem to the next Sprint Review, so that the stakeholders understand why some of the defects are fixed slowly."
+    ],
+    "correct": [2],
+    "explanation": "Code ownership by individuals creates a single point of failure and a technical risk, and harsh reviews damage psychological safety. Collective ownership, egoless reviews (critique the code, not the person) and practices like pairing spread knowledge and reduce risk. Limiting reviews entrenches ownership. Automated tests are valuable but do not replace shared understanding. The Sprint Review is not the place to address team dynamics.",
+    "tags": ["Technical Practices", "Managing Technical Risk", "Team Dynamics"]
+  }
+]

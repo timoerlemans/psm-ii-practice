@@ -1,43 +1,48 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef, type MouseEvent } from "react";
 
-const EXAM_SIZE = 40; // Tijdelijk: wordt 80 zodra de pool ≥80 vragen heeft
+import { PASS_PERCENTAGE, scoreExam, type QuestionOutcome } from "./scoring";
+import { shuffleArray, shuffleOptions } from "./shuffle";
+import {
+  QUESTION_CATEGORIES,
+  type AnswerMap,
+  type Phase,
+  type Question,
+  type QuestionCategory,
+  type SavedExamState,
+} from "./types";
 
-let _questionsCache = null;
-async function loadQuestions() {
+const EXAM_SIZE = 30;
+
+let _questionsCache: Question[] | null = null;
+async function loadQuestions(): Promise<Question[]> {
   if (_questionsCache) return _questionsCache;
-  const resp = await fetch("questions.json");
+  const resp = await fetch(`${import.meta.env.BASE_URL}questions.json`);
   if (!resp.ok) throw new Error("Failed to load questions (" + resp.status + ")");
-  _questionsCache = await resp.json();
+  _questionsCache = (await resp.json()) as Question[];
   return _questionsCache;
 }
 
 const TOTAL_TIME = 90 * 60;
-const PASS_PERCENTAGE = 85;
 
-function shuffleArray(arr) {
-  const shuffled = [...arr];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled;
-}
-
-function formatTime(seconds) {
+function formatTime(seconds: number): string {
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;
   return `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
 }
 
-function hasAnswer(answer) {
+function hasAnswer(answer: unknown): answer is number[] {
   return Array.isArray(answer) && answer.length > 0;
 }
 
-function getAnsweredCount(answers) {
+function getAnsweredCount(answers: AnswerMap): number {
   return Object.values(answers).filter(hasAnswer).length;
 }
 
-function StartScreen({ onStart }) {
+interface StartScreenProps {
+  onStart: () => void;
+}
+
+function StartScreen({ onStart }: StartScreenProps) {
   return (
     <div
       style={{
@@ -107,9 +112,9 @@ function StartScreen({ onStart }) {
           }}
         >
           {[
-            { icon: "📝", label: "40 questions", sub: "Randomized from pool" },
-            { icon: "⏱️", label: "90 minutes", sub: "~2 min per question" },
-            { icon: "✅", label: "85% to pass", sub: "34 of 40 correct" },
+            { icon: "📝", label: "30 questions", sub: "Randomized from pool" },
+            { icon: "⏱️", label: "90 minutes", sub: "~3 min per question" },
+            { icon: "✅", label: `${PASS_PERCENTAGE}% to pass`, sub: "Partial credit supported" },
           ].map((item, i) => (
             <div
               key={i}
@@ -148,19 +153,12 @@ function StartScreen({ onStart }) {
               marginBottom: 14,
             }}
           >
-            Topics
+            Competencies
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            {[
-              "Scrum Mastery",
-              "Coaching & Mentoring",
-              "Facilitation",
-              "Servant Leadership",
-              "Organizational Agility",
-              "Evidence-Based Management",
-            ].map((t, i) => (
+            {QUESTION_CATEGORIES.map((t) => (
               <span
-                key={i}
+                key={t}
                 style={{
                   background: "rgba(99,179,237,0.08)",
                   border: "1px solid rgba(99,179,237,0.12)",
@@ -188,8 +186,8 @@ function StartScreen({ onStart }) {
         >
           <span style={{ color: "#fbbf24", fontSize: 13, lineHeight: 1.6 }}>
             ⚠️ <strong>Note:</strong> PSM-II questions are scenario-based. There is often more than
-            one plausible answer — choose the response that best reflects the Scrum Master's role as
-            servant leader, coach, and facilitator.
+            one plausible answer — choose the response that best reflects Professional Scrum and the
+            Scrum Master's accountability.
           </span>
         </div>
         <button
@@ -219,7 +217,13 @@ function StartScreen({ onStart }) {
   );
 }
 
-function ErrorScreen({ message, onRetry, onBackToStart }) {
+interface ErrorScreenProps {
+  message: string;
+  onRetry: () => void;
+  onBackToStart: () => void;
+}
+
+function ErrorScreen({ message, onRetry, onBackToStart }: ErrorScreenProps) {
   return (
     <div
       style={{
@@ -295,13 +299,29 @@ function ErrorScreen({ message, onRetry, onBackToStart }) {
   );
 }
 
-function QuestionCard({ question, currentAnswer, onAnswer, index, total }) {
+interface CategoryColor {
+  bg: string;
+  border: string;
+  text: string;
+}
+
+interface QuestionCardProps {
+  question: Question;
+  currentAnswer?: number[];
+  onAnswer: (answer: number[]) => void;
+  index: number;
+  total: number;
+}
+
+function QuestionCard({ question, currentAnswer, onAnswer, index, total }: QuestionCardProps) {
   const isMultiple = question.type === "multiple";
   const selected = currentAnswer || [];
   const maxSelections =
-    isMultiple && Number.isInteger(question.selectCount) ? question.selectCount : null;
+    isMultiple && typeof question.selectCount === "number" && Number.isInteger(question.selectCount)
+      ? question.selectCount
+      : null;
   const selectionLimitReached = maxSelections !== null && selected.length >= maxSelections;
-  const toggleOption = (optionIndex) => {
+  const toggleOption = (optionIndex: number) => {
     if (isMultiple) {
       const isSelected = selected.includes(optionIndex);
       if (!isSelected && selectionLimitReached) return;
@@ -319,39 +339,34 @@ function QuestionCard({ question, currentAnswer, onAnswer, index, total }) {
       : selected.length === maxSelections
         ? `Selected ${selected.length} of ${maxSelections}. Deselect an option to choose another.`
         : `Selected ${selected.length} of ${maxSelections}. Choose ${maxSelections - selected.length} more.`;
-  const catColors = {
-    "Scrum Mastery": {
+  const catColors: Record<QuestionCategory, CategoryColor> = {
+    "Understanding and Applying the Scrum Framework": {
       bg: "rgba(129,140,248,0.08)",
       border: "rgba(129,140,248,0.2)",
       text: "#818cf8",
     },
-    "Coaching & Mentoring": {
+    "Developing People and Teams": {
       bg: "rgba(52,211,153,0.08)",
       border: "rgba(52,211,153,0.2)",
       text: "#34d399",
     },
-    Facilitation: {
+    "Managing Products with Agility": {
       bg: "rgba(251,191,36,0.08)",
       border: "rgba(251,191,36,0.2)",
       text: "#fbbf24",
     },
-    "Servant Leadership": {
+    "Developing and Delivering Products Professionally": {
       bg: "rgba(244,114,182,0.08)",
       border: "rgba(244,114,182,0.2)",
       text: "#f472b6",
     },
-    "Organizational Agility": {
+    "Evolving the Agile Organization": {
       bg: "rgba(99,179,237,0.08)",
       border: "rgba(99,179,237,0.2)",
       text: "#63b3ed",
     },
-    "Evidence-Based Management": {
-      bg: "rgba(251,146,60,0.08)",
-      border: "rgba(251,146,60,0.2)",
-      text: "#fb923c",
-    },
   };
-  const cs = catColors[question.category] || catColors["Scrum Mastery"];
+  const cs = catColors[question.category];
   return (
     <div
       style={{
@@ -495,31 +510,46 @@ function QuestionCard({ question, currentAnswer, onAnswer, index, total }) {
   );
 }
 
-function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }) {
-  const flaggedSet = new Set(flagged || []);
-  const results = questions.map((q, i) => {
-    const ua = answers[i] || [];
-    const isCorrect = [...q.correct].sort().join(",") === [...ua].sort().join(",");
-    return { ...q, userAns: ua, isCorrect, isFlagged: flaggedSet.has(i) };
-  });
-  const score = results.filter((r) => r.isCorrect).length;
-  const pct = Math.round((score / questions.length) * 100 * 10) / 10;
-  const passed = pct >= PASS_PERCENTAGE;
-  const catStats = {};
-  results.forEach((r) => {
-    if (!catStats[r.category]) catStats[r.category] = { total: 0, correct: 0 };
-    catStats[r.category].total++;
-    if (r.isCorrect) catStats[r.category].correct++;
-  });
-  const [filter, setFilter] = useState("all");
-  const [expandedId, setExpandedId] = useState(null);
+type ReviewFilter = "all" | "wrong" | "correct" | "flagged";
+
+const OUTCOME_STYLE: Record<QuestionOutcome, { icon: string; tint: string; border: string }> = {
+  correct: { icon: "✓", tint: "rgba(52,211,153,0.12)", border: "rgba(52,211,153,0.12)" },
+  partial: { icon: "◐", tint: "rgba(251,191,36,0.12)", border: "rgba(251,191,36,0.18)" },
+  wrong: { icon: "✗", tint: "rgba(248,113,113,0.12)", border: "rgba(248,113,113,0.12)" },
+};
+
+function scoreColor(percentage: number): string {
+  if (percentage >= PASS_PERCENTAGE) return "#34d399";
+  if (percentage >= 70) return "#fbbf24";
+  return "#f87171";
+}
+
+interface ReviewScreenProps {
+  questions: Question[];
+  answers: AnswerMap;
+  flagged: number[];
+  onRetry: () => void;
+  onBackToStart: () => void;
+}
+
+function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }: ReviewScreenProps) {
+  const flaggedSet = new Set<number>(flagged || []);
+  const exam = scoreExam(questions, answers);
+  const results = exam.questions.map((entry, index) => ({
+    ...entry,
+    isFlagged: flaggedSet.has(index),
+  }));
+  const { score, maxScore, percentage: pct, passed } = exam;
+  const [filter, setFilter] = useState<ReviewFilter>("all");
+  const [expandedId, setExpandedId] = useState<number | null>(null);
+  const isNotFullyCorrect = (r: (typeof results)[number]) => r.outcome !== "correct";
   const filtered =
     filter === "all"
       ? results
       : filter === "wrong"
-        ? results.filter((r) => !r.isCorrect)
+        ? results.filter(isNotFullyCorrect)
         : filter === "correct"
-          ? results.filter((r) => r.isCorrect)
+          ? results.filter((r) => r.outcome === "correct")
           : results.filter((r) => r.isFlagged);
 
   return (
@@ -544,7 +574,7 @@ function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }) {
             {pct}%
           </div>
           <div style={{ fontSize: 20, color: "rgba(255,255,255,0.5)", marginTop: 8 }}>
-            {score} of {questions.length} correct
+            {score.toFixed(1)} of {maxScore} points
           </div>
           <div
             style={{
@@ -583,11 +613,12 @@ function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }) {
               marginBottom: 16,
             }}
           >
-            Score by topic
+            Score by competency
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            {Object.entries(catStats).map(([cat, stats]) => {
-              const cp = Math.round((stats.correct / stats.total) * 100);
+            {exam.byCompetency.map((stats) => {
+              const cat = stats.competency;
+              const cp = stats.percentage;
               return (
                 <div key={cat}>
                   <div
@@ -596,12 +627,12 @@ function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }) {
                     <span style={{ color: "rgba(255,255,255,0.7)", fontSize: 13 }}>{cat}</span>
                     <span
                       style={{
-                        color: cp >= 85 ? "#34d399" : cp >= 70 ? "#fbbf24" : "#f87171",
+                        color: scoreColor(cp),
                         fontSize: 13,
                         fontWeight: 600,
                       }}
                     >
-                      {stats.correct}/{stats.total} ({cp}%)
+                      {stats.score.toFixed(1)}/{stats.maxScore} ({cp}%)
                     </span>
                   </div>
                   <div style={{ height: 4, borderRadius: 2, background: "rgba(255,255,255,0.06)" }}>
@@ -610,7 +641,7 @@ function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }) {
                         height: "100%",
                         borderRadius: 2,
                         width: `${cp}%`,
-                        background: cp >= 85 ? "#34d399" : cp >= 70 ? "#fbbf24" : "#f87171",
+                        background: scoreColor(cp),
                         transition: "width 0.5s",
                       }}
                     />
@@ -621,12 +652,20 @@ function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }) {
           </div>
         </div>
         <div style={{ display: "flex", gap: 8, marginBottom: 24, flexWrap: "wrap" }}>
-          {[
-            { key: "all", label: `All (${results.length})` },
-            { key: "wrong", label: `Wrong (${results.filter((r) => !r.isCorrect).length})` },
-            { key: "correct", label: `Correct (${results.filter((r) => r.isCorrect).length})` },
-            { key: "flagged", label: `🚩 Flagged (${results.filter((r) => r.isFlagged).length})` },
-          ].map((f) => (
+          {(
+            [
+              { key: "all", label: `All (${results.length})` },
+              { key: "wrong", label: `Wrong (${results.filter(isNotFullyCorrect).length})` },
+              {
+                key: "correct",
+                label: `Correct (${results.filter((r) => r.outcome === "correct").length})`,
+              },
+              {
+                key: "flagged",
+                label: `🚩 Flagged (${results.filter((r) => r.isFlagged).length})`,
+              },
+            ] satisfies Array<{ key: ReviewFilter; label: string }>
+          ).map((f) => (
             <button
               key={f.key}
               onClick={() => setFilter(f.key)}
@@ -649,14 +688,16 @@ function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }) {
           ))}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          {filtered.map((q) => {
+          {filtered.map((r) => {
+            const q = r.question;
+            const outcomeStyle = OUTCOME_STYLE[r.outcome];
             const exp = expandedId === q.id;
             return (
               <div
                 key={q.id}
                 style={{
                   background: "rgba(255,255,255,0.02)",
-                  border: `1px solid ${q.isCorrect ? "rgba(52,211,153,0.12)" : "rgba(248,113,113,0.12)"}`,
+                  border: `1px solid ${outcomeStyle.border}`,
                   borderRadius: 14,
                   overflow: "hidden",
                 }}
@@ -684,19 +725,24 @@ function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }) {
                       width: 28,
                       height: 28,
                       borderRadius: 8,
-                      background: q.isCorrect ? "rgba(52,211,153,0.12)" : "rgba(248,113,113,0.12)",
+                      background: outcomeStyle.tint,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                       fontSize: 14,
                     }}
                   >
-                    {q.isCorrect ? "✓" : "✗"}
+                    {outcomeStyle.icon}
                   </span>
                   <span style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", flexShrink: 0 }}>
                     #{q.id}
                   </span>
-                  {q.isFlagged && <span style={{ fontSize: 12, flexShrink: 0 }}>🚩</span>}
+                  {r.outcome === "partial" && (
+                    <span style={{ fontSize: 12, color: "#fbbf24", flexShrink: 0 }}>
+                      {r.score.toFixed(2)} pt
+                    </span>
+                  )}
+                  {r.isFlagged && <span style={{ fontSize: 12, flexShrink: 0 }}>🚩</span>}
                   <span
                     style={{
                       flex: 1,
@@ -724,7 +770,7 @@ function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }) {
                     <div style={{ paddingTop: 16 }}>
                       {q.options.map((opt, idx) => {
                         const isC = q.correct.includes(idx),
-                          isU = q.userAns.includes(idx);
+                          isU = r.answer.includes(idx);
                         let bg = "transparent",
                           bd = "1px solid rgba(255,255,255,0.04)";
                         if (isC && isU) {
@@ -835,7 +881,14 @@ function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }) {
 }
 
 const STORAGE_KEY = "psm-exam-state";
-async function saveState(state) {
+function isSavedExamState(value: unknown): value is SavedExamState {
+  if (!value || typeof value !== "object") return false;
+
+  const state = value as Partial<SavedExamState>;
+  return typeof state.phase === "string" && Array.isArray(state.questions);
+}
+
+async function saveState(state: SavedExamState): Promise<void> {
   try {
     if (window.storage) {
       await window.storage.set(STORAGE_KEY, JSON.stringify(state));
@@ -844,13 +897,13 @@ async function saveState(state) {
     console.warn("Failed to save exam state:", e);
   }
 }
-async function loadState() {
+async function loadState(): Promise<SavedExamState | null> {
   try {
     if (window.storage) {
       const r = await window.storage.get(STORAGE_KEY);
       if (!r) return null;
-      const parsed = JSON.parse(r.value);
-      if (!parsed || !Array.isArray(parsed.questions)) return null;
+      const parsed = JSON.parse(r.value) as unknown;
+      if (!isSavedExamState(parsed)) return null;
       return parsed;
     }
   } catch (e) {
@@ -858,7 +911,7 @@ async function loadState() {
   }
   return null;
 }
-async function clearState() {
+async function clearState(): Promise<void> {
   try {
     if (window.storage) {
       await window.storage.delete(STORAGE_KEY);
@@ -869,19 +922,19 @@ async function clearState() {
 }
 
 export default function PSMExam() {
-  const [phase, setPhase] = useState("loading");
-  const [questions, setQuestions] = useState([]);
+  const [phase, setPhase] = useState<Phase>("loading");
+  const [questions, setQuestions] = useState<Question[]>([]);
   const [currentQ, setCurrentQ] = useState(0);
-  const [answers, setAnswers] = useState({});
+  const [answers, setAnswers] = useState<AnswerMap>({});
   const [timeLeft, setTimeLeft] = useState(TOTAL_TIME);
-  const [flagged, setFlagged] = useState(new Set());
+  const [flagged, setFlagged] = useState<Set<number>>(new Set());
   const [showNav, setShowNav] = useState(false);
-  const [loadError, setLoadError] = useState(null);
-  const timerRef = useRef(null);
-  const navDialogRef = useRef(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const timerRef = useRef<number | null>(null);
+  const navDialogRef = useRef<HTMLDivElement | null>(null);
   const initialized = useRef(false);
 
-  const saveTimerRef = useRef(null);
+  const saveTimerRef = useRef<number | null>(null);
   const timeLeftRef = useRef(TOTAL_TIME);
   timeLeftRef.current = timeLeft;
 
@@ -936,10 +989,12 @@ export default function PSMExam() {
   // Save timer periodically (every 30s) instead of every tick
   useEffect(() => {
     if (phase !== "exam") return;
-    saveTimerRef.current = setInterval(() => {
+    saveTimerRef.current = window.setInterval(() => {
       doSave();
     }, 30000);
-    return () => clearInterval(saveTimerRef.current);
+    return () => {
+      if (saveTimerRef.current !== null) window.clearInterval(saveTimerRef.current);
+    };
   }, [phase, doSave]);
 
   const startExam = useCallback(() => {
@@ -947,7 +1002,9 @@ export default function PSMExam() {
     setPhase("loading");
     loadQuestions()
       .then((allQuestions) => {
-        const selected = shuffleArray(allQuestions).slice(0, EXAM_SIZE);
+        const selected = shuffleArray(allQuestions)
+          .slice(0, EXAM_SIZE)
+          .map((question) => shuffleOptions(question));
         setQuestions(selected);
         setCurrentQ(0);
         setAnswers({});
@@ -962,26 +1019,28 @@ export default function PSMExam() {
       });
   }, []);
 
-  const phaseRef = useRef(phase);
+  const phaseRef = useRef<Phase>(phase);
   phaseRef.current = phase;
 
   useEffect(() => {
     if (phase === "exam") {
-      timerRef.current = setInterval(() => {
+      timerRef.current = window.setInterval(() => {
         if (phaseRef.current !== "exam") {
-          clearInterval(timerRef.current);
+          if (timerRef.current !== null) window.clearInterval(timerRef.current);
           return;
         }
         setTimeLeft((prev) => {
           if (prev <= 1) {
-            clearInterval(timerRef.current);
+            if (timerRef.current !== null) window.clearInterval(timerRef.current);
             setPhase("review");
             return 0;
           }
           return prev - 1;
         });
       }, 1000);
-      return () => clearInterval(timerRef.current);
+      return () => {
+        if (timerRef.current !== null) window.clearInterval(timerRef.current);
+      };
     }
   }, [phase]);
 
@@ -989,12 +1048,13 @@ export default function PSMExam() {
     if (!showNav) return;
 
     const dialogElement = navDialogRef.current;
-    const previouslyFocusedElement = document.activeElement;
+    const previouslyFocusedElement =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const focusableSelector =
       'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
     const getFocusableElements = () =>
       dialogElement
-        ? Array.from(dialogElement.querySelectorAll(focusableSelector)).filter(
+        ? Array.from(dialogElement.querySelectorAll<HTMLElement>(focusableSelector)).filter(
             (element) =>
               !element.hasAttribute("disabled") && element.getAttribute("aria-hidden") !== "true",
           )
@@ -1002,7 +1062,7 @@ export default function PSMExam() {
 
     getFocusableElements()[0]?.focus();
 
-    const handleKeyDown = (event) => {
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
         setShowNav(false);
@@ -1029,7 +1089,7 @@ export default function PSMExam() {
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      if (previouslyFocusedElement && typeof previouslyFocusedElement.focus === "function") {
+      if (previouslyFocusedElement) {
         previouslyFocusedElement.focus();
       }
     };
@@ -1044,8 +1104,8 @@ export default function PSMExam() {
       if (!shouldSubmit) return;
     }
 
-    clearInterval(timerRef.current);
-    clearInterval(saveTimerRef.current);
+    if (timerRef.current !== null) window.clearInterval(timerRef.current);
+    if (saveTimerRef.current !== null) window.clearInterval(saveTimerRef.current);
     setPhase("review");
   }, [answers, questions.length]);
 
@@ -1117,6 +1177,19 @@ export default function PSMExam() {
     );
 
   const q = questions[currentQ];
+  if (!q) {
+    return (
+      <>
+        {globalStyles}
+        <ErrorScreen
+          message="The current question could not be found. Please start a new exam."
+          onRetry={startExam}
+          onBackToStart={() => setPhase("start")}
+        />
+      </>
+    );
+  }
+
   const answeredCount = getAnsweredCount(answers);
   const isUrgent = timeLeft < 300;
   const progress = ((currentQ + 1) / questions.length) * 100;
@@ -1256,7 +1329,7 @@ export default function PSMExam() {
               maxHeight: "80vh",
               overflow: "auto",
             }}
-            onClick={(e) => e.stopPropagation()}
+            onClick={(e: MouseEvent<HTMLDivElement>) => e.stopPropagation()}
           >
             <div
               style={{

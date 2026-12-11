@@ -2,18 +2,35 @@
   "name": "psm-ii-practice",
   "version": "1.0.0",
   "description": "Professional Scrum Master II practice exam simulator",
-  "main": "index.js",
+  "private": true,
+  "type": "module",
   "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "validate:questions": "node scripts/validate-questions.cjs",
-    "check": "npm run format:check && npm run validate:questions"
+    "typecheck": "tsc --noEmit",
+    "validate:questions": "tsx scripts/validate-questions.ts",
+    "check": "npm run format:check && npm run typecheck && npm run validate:questions && npm run test && npm run build",
+    "test": "vitest run"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
   "devDependencies": {
-    "prettier": "^3.8.4"
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vitejs/plugin-react": "latest",
+    "prettier": "^3.8.4",
+    "tsx": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "vitest": "^5.1.2"
   }
 }
