@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef, type MouseEvent } from "react
 
 import { PASS_PERCENTAGE, scoreExam, type QuestionOutcome } from "./scoring";
 import { shuffleArray, shuffleOptions } from "./shuffle";
+import PrintReport from "./PrintReport";
 import {
   QUESTION_CATEGORIES,
   type AnswerMap,
@@ -512,6 +513,17 @@ function QuestionCard({ question, currentAnswer, onAnswer, index, total }: Quest
 
 type ReviewFilter = "all" | "wrong" | "correct" | "flagged";
 
+const PRINT_BUTTON_STYLE = {
+  background: "rgba(255,255,255,0.04)",
+  color: "rgba(255,255,255,0.75)",
+  border: "1px solid rgba(255,255,255,0.12)",
+  borderRadius: 12,
+  padding: "14px 24px",
+  fontSize: 15,
+  fontWeight: 600,
+  cursor: "pointer",
+} as const;
+
 const OUTCOME_STYLE: Record<QuestionOutcome, { icon: string; tint: string; border: string }> = {
   correct: { icon: "✓", tint: "rgba(52,211,153,0.12)", border: "rgba(52,211,153,0.12)" },
   partial: { icon: "◐", tint: "rgba(251,191,36,0.12)", border: "rgba(251,191,36,0.18)" },
@@ -553,330 +565,350 @@ function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }: R
           : results.filter((r) => r.isFlagged);
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "linear-gradient(145deg, #0a0e1a 0%, #121930 50%, #0d1224 100%)",
-        padding: "clamp(16px, 4vw, 40px)",
-        fontFamily: "'DM Sans', 'Segoe UI', system-ui, sans-serif",
-      }}
-    >
-      <div style={{ maxWidth: 820, margin: "0 auto" }}>
-        <div style={{ textAlign: "center", padding: "48px 24px", marginBottom: 32 }}>
+    <>
+      <div
+        className="no-print"
+        style={{
+          minHeight: "100vh",
+          background: "linear-gradient(145deg, #0a0e1a 0%, #121930 50%, #0d1224 100%)",
+          padding: "clamp(16px, 4vw, 40px)",
+          fontFamily: "'DM Sans', 'Segoe UI', system-ui, sans-serif",
+        }}
+      >
+        <div style={{ maxWidth: 820, margin: "0 auto" }}>
+          <div style={{ display: "flex", justifyContent: "flex-end" }}>
+            <button onClick={() => window.print()} style={PRINT_BUTTON_STYLE}>
+              🖨️ Print / save as PDF
+            </button>
+          </div>
+          <div style={{ textAlign: "center", padding: "32px 24px 48px", marginBottom: 32 }}>
+            <div
+              style={{
+                fontSize: "clamp(56px, 10vw, 80px)",
+                fontWeight: 800,
+                color: passed ? "#34d399" : "#f87171",
+                lineHeight: 1,
+              }}
+            >
+              {pct}%
+            </div>
+            <div style={{ fontSize: 20, color: "rgba(255,255,255,0.5)", marginTop: 8 }}>
+              {score.toFixed(1)} of {maxScore} points
+            </div>
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                marginTop: 20,
+                padding: "10px 24px",
+                borderRadius: 100,
+                background: passed ? "rgba(52,211,153,0.1)" : "rgba(248,113,113,0.1)",
+                border: `1px solid ${passed ? "rgba(52,211,153,0.2)" : "rgba(248,113,113,0.2)"}`,
+              }}
+            >
+              <span style={{ fontSize: 20 }}>{passed ? "🎉" : "📚"}</span>
+              <span
+                style={{ color: passed ? "#34d399" : "#f87171", fontWeight: 700, fontSize: 15 }}
+              >
+                {passed ? "Passed!" : `Not passed (minimum ${PASS_PERCENTAGE}% required)`}
+              </span>
+            </div>
+          </div>
           <div
             style={{
-              fontSize: "clamp(56px, 10vw, 80px)",
-              fontWeight: 800,
-              color: passed ? "#34d399" : "#f87171",
-              lineHeight: 1,
+              background: "rgba(255,255,255,0.025)",
+              border: "1px solid rgba(255,255,255,0.06)",
+              borderRadius: 16,
+              padding: 24,
+              marginBottom: 32,
             }}
           >
-            {pct}%
+            <div
+              style={{
+                color: "rgba(255,255,255,0.4)",
+                fontSize: 11,
+                fontWeight: 600,
+                letterSpacing: 1.2,
+                textTransform: "uppercase",
+                marginBottom: 16,
+              }}
+            >
+              Score by competency
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              {exam.byCompetency.map((stats) => {
+                const cat = stats.competency;
+                const cp = stats.percentage;
+                return (
+                  <div key={cat}>
+                    <div
+                      style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}
+                    >
+                      <span style={{ color: "rgba(255,255,255,0.7)", fontSize: 13 }}>{cat}</span>
+                      <span
+                        style={{
+                          color: scoreColor(cp),
+                          fontSize: 13,
+                          fontWeight: 600,
+                        }}
+                      >
+                        {stats.score.toFixed(1)}/{stats.maxScore} ({cp}%)
+                      </span>
+                    </div>
+                    <div
+                      style={{ height: 4, borderRadius: 2, background: "rgba(255,255,255,0.06)" }}
+                    >
+                      <div
+                        style={{
+                          height: "100%",
+                          borderRadius: 2,
+                          width: `${cp}%`,
+                          background: scoreColor(cp),
+                          transition: "width 0.5s",
+                        }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-          <div style={{ fontSize: 20, color: "rgba(255,255,255,0.5)", marginTop: 8 }}>
-            {score.toFixed(1)} of {maxScore} points
-          </div>
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              marginTop: 20,
-              padding: "10px 24px",
-              borderRadius: 100,
-              background: passed ? "rgba(52,211,153,0.1)" : "rgba(248,113,113,0.1)",
-              border: `1px solid ${passed ? "rgba(52,211,153,0.2)" : "rgba(248,113,113,0.2)"}`,
-            }}
-          >
-            <span style={{ fontSize: 20 }}>{passed ? "🎉" : "📚"}</span>
-            <span style={{ color: passed ? "#34d399" : "#f87171", fontWeight: 700, fontSize: 15 }}>
-              {passed ? "Passed!" : `Not passed (minimum ${PASS_PERCENTAGE}% required)`}
-            </span>
-          </div>
-        </div>
-        <div
-          style={{
-            background: "rgba(255,255,255,0.025)",
-            border: "1px solid rgba(255,255,255,0.06)",
-            borderRadius: 16,
-            padding: 24,
-            marginBottom: 32,
-          }}
-        >
-          <div
-            style={{
-              color: "rgba(255,255,255,0.4)",
-              fontSize: 11,
-              fontWeight: 600,
-              letterSpacing: 1.2,
-              textTransform: "uppercase",
-              marginBottom: 16,
-            }}
-          >
-            Score by competency
+          <div style={{ display: "flex", gap: 8, marginBottom: 24, flexWrap: "wrap" }}>
+            {(
+              [
+                { key: "all", label: `All (${results.length})` },
+                { key: "wrong", label: `Wrong (${results.filter(isNotFullyCorrect).length})` },
+                {
+                  key: "correct",
+                  label: `Correct (${results.filter((r) => r.outcome === "correct").length})`,
+                },
+                {
+                  key: "flagged",
+                  label: `🚩 Flagged (${results.filter((r) => r.isFlagged).length})`,
+                },
+              ] satisfies Array<{ key: ReviewFilter; label: string }>
+            ).map((f) => (
+              <button
+                key={f.key}
+                onClick={() => setFilter(f.key)}
+                style={{
+                  padding: "8px 18px",
+                  borderRadius: 8,
+                  fontSize: 13,
+                  fontWeight: 600,
+                  cursor: "pointer",
+                  border:
+                    filter === f.key
+                      ? "1px solid rgba(99,179,237,0.3)"
+                      : "1px solid rgba(255,255,255,0.06)",
+                  background: filter === f.key ? "rgba(99,179,237,0.1)" : "rgba(255,255,255,0.02)",
+                  color: filter === f.key ? "#63b3ed" : "rgba(255,255,255,0.5)",
+                }}
+              >
+                {f.label}
+              </button>
+            ))}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            {exam.byCompetency.map((stats) => {
-              const cat = stats.competency;
-              const cp = stats.percentage;
+            {filtered.map((r) => {
+              const q = r.question;
+              const outcomeStyle = OUTCOME_STYLE[r.outcome];
+              const exp = expandedId === q.id;
               return (
-                <div key={cat}>
-                  <div
-                    style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}
+                <div
+                  key={q.id}
+                  style={{
+                    background: "rgba(255,255,255,0.02)",
+                    border: `1px solid ${outcomeStyle.border}`,
+                    borderRadius: 14,
+                    overflow: "hidden",
+                  }}
+                >
+                  <button
+                    aria-controls={`review-question-${q.id}`}
+                    aria-expanded={exp}
+                    onClick={() => setExpandedId(exp ? null : q.id)}
+                    style={{
+                      width: "100%",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 12,
+                      padding: "16px 20px",
+                      background: "transparent",
+                      border: "none",
+                      cursor: "pointer",
+                      textAlign: "left",
+                      color: "#fff",
+                    }}
                   >
-                    <span style={{ color: "rgba(255,255,255,0.7)", fontSize: 13 }}>{cat}</span>
                     <span
                       style={{
-                        color: scoreColor(cp),
-                        fontSize: 13,
-                        fontWeight: 600,
+                        flexShrink: 0,
+                        width: 28,
+                        height: 28,
+                        borderRadius: 8,
+                        background: outcomeStyle.tint,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: 14,
                       }}
                     >
-                      {stats.score.toFixed(1)}/{stats.maxScore} ({cp}%)
+                      {outcomeStyle.icon}
                     </span>
-                  </div>
-                  <div style={{ height: 4, borderRadius: 2, background: "rgba(255,255,255,0.06)" }}>
-                    <div
+                    <span style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", flexShrink: 0 }}>
+                      #{q.id}
+                    </span>
+                    {r.outcome === "partial" && (
+                      <span style={{ fontSize: 12, color: "#fbbf24", flexShrink: 0 }}>
+                        {r.score.toFixed(2)} pt
+                      </span>
+                    )}
+                    {r.isFlagged && <span style={{ fontSize: 12, flexShrink: 0 }}>🚩</span>}
+                    <span
                       style={{
-                        height: "100%",
-                        borderRadius: 2,
-                        width: `${cp}%`,
-                        background: scoreColor(cp),
-                        transition: "width 0.5s",
+                        flex: 1,
+                        fontSize: 14,
+                        color: "rgba(255,255,255,0.8)",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: exp ? "normal" : "nowrap",
                       }}
-                    />
-                  </div>
+                    >
+                      {q.question}
+                    </span>
+                    <span style={{ color: "rgba(255,255,255,0.3)", fontSize: 18, flexShrink: 0 }}>
+                      {exp ? "−" : "+"}
+                    </span>
+                  </button>
+                  {exp && (
+                    <div
+                      id={`review-question-${q.id}`}
+                      style={{
+                        padding: "0 20px 20px",
+                        borderTop: "1px solid rgba(255,255,255,0.04)",
+                      }}
+                    >
+                      <div style={{ paddingTop: 16 }}>
+                        {q.options.map((opt, idx) => {
+                          const isC = q.correct.includes(idx),
+                            isU = r.answer.includes(idx);
+                          let bg = "transparent",
+                            bd = "1px solid rgba(255,255,255,0.04)";
+                          if (isC && isU) {
+                            bg = "rgba(52,211,153,0.08)";
+                            bd = "1px solid rgba(52,211,153,0.2)";
+                          } else if (isC) {
+                            bg = "rgba(52,211,153,0.05)";
+                            bd = "1px solid rgba(52,211,153,0.15)";
+                          } else if (isU) {
+                            bg = "rgba(248,113,113,0.08)";
+                            bd = "1px solid rgba(248,113,113,0.2)";
+                          }
+                          return (
+                            <div
+                              key={idx}
+                              style={{
+                                display: "flex",
+                                alignItems: "flex-start",
+                                gap: 10,
+                                padding: "10px 14px",
+                                borderRadius: 8,
+                                background: bg,
+                                border: bd,
+                                marginBottom: 6,
+                                fontSize: 14,
+                                lineHeight: 1.5,
+                              }}
+                            >
+                              <span style={{ flexShrink: 0, width: 20, textAlign: "center" }}>
+                                {isC && isU ? "✅" : isC ? "✅" : isU ? "❌" : ""}
+                              </span>
+                              <span
+                                style={{
+                                  color: isC
+                                    ? "#34d399"
+                                    : isU
+                                      ? "#f87171"
+                                      : "rgba(255,255,255,0.5)",
+                                }}
+                              >
+                                {opt}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <div
+                        style={{
+                          marginTop: 14,
+                          padding: "14px 16px",
+                          background: "rgba(99,179,237,0.05)",
+                          border: "1px solid rgba(99,179,237,0.1)",
+                          borderRadius: 10,
+                          fontSize: 13,
+                          lineHeight: 1.6,
+                          color: "rgba(255,255,255,0.65)",
+                        }}
+                      >
+                        <strong style={{ color: "#63b3ed" }}>Explanation:</strong> {q.explanation}
+                      </div>
+                    </div>
+                  )}
                 </div>
               );
             })}
           </div>
-        </div>
-        <div style={{ display: "flex", gap: 8, marginBottom: 24, flexWrap: "wrap" }}>
-          {(
-            [
-              { key: "all", label: `All (${results.length})` },
-              { key: "wrong", label: `Wrong (${results.filter(isNotFullyCorrect).length})` },
-              {
-                key: "correct",
-                label: `Correct (${results.filter((r) => r.outcome === "correct").length})`,
-              },
-              {
-                key: "flagged",
-                label: `🚩 Flagged (${results.filter((r) => r.isFlagged).length})`,
-              },
-            ] satisfies Array<{ key: ReviewFilter; label: string }>
-          ).map((f) => (
+          <div
+            style={{
+              display: "flex",
+              gap: 12,
+              justifyContent: "center",
+              marginTop: 40,
+              paddingBottom: 40,
+              flexWrap: "wrap",
+            }}
+          >
+            <button onClick={() => window.print()} style={PRINT_BUTTON_STYLE}>
+              🖨️ Print / save as PDF
+            </button>
             <button
-              key={f.key}
-              onClick={() => setFilter(f.key)}
+              onClick={onRetry}
               style={{
-                padding: "8px 18px",
-                borderRadius: 8,
-                fontSize: 13,
-                fontWeight: 600,
+                background: "linear-gradient(135deg, #3182ce 0%, #2563eb 100%)",
+                color: "#fff",
+                border: "none",
+                borderRadius: 12,
+                padding: "14px 32px",
+                fontSize: 15,
+                fontWeight: 700,
                 cursor: "pointer",
-                border:
-                  filter === f.key
-                    ? "1px solid rgba(99,179,237,0.3)"
-                    : "1px solid rgba(255,255,255,0.06)",
-                background: filter === f.key ? "rgba(99,179,237,0.1)" : "rgba(255,255,255,0.02)",
-                color: filter === f.key ? "#63b3ed" : "rgba(255,255,255,0.5)",
+                boxShadow: "0 4px 20px rgba(49,130,206,0.3)",
               }}
             >
-              {f.label}
+              Try again
             </button>
-          ))}
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          {filtered.map((r) => {
-            const q = r.question;
-            const outcomeStyle = OUTCOME_STYLE[r.outcome];
-            const exp = expandedId === q.id;
-            return (
-              <div
-                key={q.id}
-                style={{
-                  background: "rgba(255,255,255,0.02)",
-                  border: `1px solid ${outcomeStyle.border}`,
-                  borderRadius: 14,
-                  overflow: "hidden",
-                }}
-              >
-                <button
-                  aria-controls={`review-question-${q.id}`}
-                  aria-expanded={exp}
-                  onClick={() => setExpandedId(exp ? null : q.id)}
-                  style={{
-                    width: "100%",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 12,
-                    padding: "16px 20px",
-                    background: "transparent",
-                    border: "none",
-                    cursor: "pointer",
-                    textAlign: "left",
-                    color: "#fff",
-                  }}
-                >
-                  <span
-                    style={{
-                      flexShrink: 0,
-                      width: 28,
-                      height: 28,
-                      borderRadius: 8,
-                      background: outcomeStyle.tint,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontSize: 14,
-                    }}
-                  >
-                    {outcomeStyle.icon}
-                  </span>
-                  <span style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", flexShrink: 0 }}>
-                    #{q.id}
-                  </span>
-                  {r.outcome === "partial" && (
-                    <span style={{ fontSize: 12, color: "#fbbf24", flexShrink: 0 }}>
-                      {r.score.toFixed(2)} pt
-                    </span>
-                  )}
-                  {r.isFlagged && <span style={{ fontSize: 12, flexShrink: 0 }}>🚩</span>}
-                  <span
-                    style={{
-                      flex: 1,
-                      fontSize: 14,
-                      color: "rgba(255,255,255,0.8)",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: exp ? "normal" : "nowrap",
-                    }}
-                  >
-                    {q.question}
-                  </span>
-                  <span style={{ color: "rgba(255,255,255,0.3)", fontSize: 18, flexShrink: 0 }}>
-                    {exp ? "−" : "+"}
-                  </span>
-                </button>
-                {exp && (
-                  <div
-                    id={`review-question-${q.id}`}
-                    style={{
-                      padding: "0 20px 20px",
-                      borderTop: "1px solid rgba(255,255,255,0.04)",
-                    }}
-                  >
-                    <div style={{ paddingTop: 16 }}>
-                      {q.options.map((opt, idx) => {
-                        const isC = q.correct.includes(idx),
-                          isU = r.answer.includes(idx);
-                        let bg = "transparent",
-                          bd = "1px solid rgba(255,255,255,0.04)";
-                        if (isC && isU) {
-                          bg = "rgba(52,211,153,0.08)";
-                          bd = "1px solid rgba(52,211,153,0.2)";
-                        } else if (isC) {
-                          bg = "rgba(52,211,153,0.05)";
-                          bd = "1px solid rgba(52,211,153,0.15)";
-                        } else if (isU) {
-                          bg = "rgba(248,113,113,0.08)";
-                          bd = "1px solid rgba(248,113,113,0.2)";
-                        }
-                        return (
-                          <div
-                            key={idx}
-                            style={{
-                              display: "flex",
-                              alignItems: "flex-start",
-                              gap: 10,
-                              padding: "10px 14px",
-                              borderRadius: 8,
-                              background: bg,
-                              border: bd,
-                              marginBottom: 6,
-                              fontSize: 14,
-                              lineHeight: 1.5,
-                            }}
-                          >
-                            <span style={{ flexShrink: 0, width: 20, textAlign: "center" }}>
-                              {isC && isU ? "✅" : isC ? "✅" : isU ? "❌" : ""}
-                            </span>
-                            <span
-                              style={{
-                                color: isC ? "#34d399" : isU ? "#f87171" : "rgba(255,255,255,0.5)",
-                              }}
-                            >
-                              {opt}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                    <div
-                      style={{
-                        marginTop: 14,
-                        padding: "14px 16px",
-                        background: "rgba(99,179,237,0.05)",
-                        border: "1px solid rgba(99,179,237,0.1)",
-                        borderRadius: 10,
-                        fontSize: 13,
-                        lineHeight: 1.6,
-                        color: "rgba(255,255,255,0.65)",
-                      }}
-                    >
-                      <strong style={{ color: "#63b3ed" }}>Explanation:</strong> {q.explanation}
-                    </div>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-        <div
-          style={{
-            display: "flex",
-            gap: 12,
-            justifyContent: "center",
-            marginTop: 40,
-            paddingBottom: 40,
-            flexWrap: "wrap",
-          }}
-        >
-          <button
-            onClick={onRetry}
-            style={{
-              background: "linear-gradient(135deg, #3182ce 0%, #2563eb 100%)",
-              color: "#fff",
-              border: "none",
-              borderRadius: 12,
-              padding: "14px 32px",
-              fontSize: 15,
-              fontWeight: 700,
-              cursor: "pointer",
-              boxShadow: "0 4px 20px rgba(49,130,206,0.3)",
-            }}
-          >
-            Try again
-          </button>
-          <button
-            onClick={onBackToStart}
-            style={{
-              background: "rgba(255,255,255,0.04)",
-              color: "rgba(255,255,255,0.6)",
-              border: "1px solid rgba(255,255,255,0.08)",
-              borderRadius: 12,
-              padding: "14px 32px",
-              fontSize: 15,
-              fontWeight: 600,
-              cursor: "pointer",
-            }}
-          >
-            Back to start
-          </button>
+            <button
+              onClick={onBackToStart}
+              style={{
+                background: "rgba(255,255,255,0.04)",
+                color: "rgba(255,255,255,0.6)",
+                border: "1px solid rgba(255,255,255,0.08)",
+                borderRadius: 12,
+                padding: "14px 32px",
+                fontSize: 15,
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              Back to start
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+      <PrintReport exam={exam} flagged={flaggedSet} />
+    </>
   );
 }
 
@@ -1119,6 +1151,13 @@ export default function PSMExam() {
       ::-webkit-scrollbar { width: 6px; }
       ::-webkit-scrollbar-track { background: transparent; }
       ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+      .print-only { display: none; }
+      @media print {
+        @page { margin: 14mm; }
+        html, body { background: #fff !important; }
+        .no-print { display: none !important; }
+        .print-only { display: block !important; }
+      }
     `}</style>
   );
 
