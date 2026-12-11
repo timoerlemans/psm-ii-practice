@@ -21,7 +21,7 @@ PSM-II (Professional Scrum Master II) practice exam simulator. Scenario-based qu
 - **`PSMExam`** — Root component managing exam lifecycle via `phase` state: `loading` → `start` → `exam` → `review`
 - **`StartScreen`** — Landing page with exam info
 - **`QuestionCard`** — Renders a single question with single-select (radio) or multi-select (checkbox) options
-- **`ReviewScreen`** — Post-exam results with filtering (all/wrong/correct/flagged), per-category score breakdown, and expandable explanations
+- **`ReviewScreen`** — Post-exam results with filtering (all/wrong/correct/flagged), per-category score breakdown, expandable explanations, and a "Copy results as Markdown" button (`src/resultsMarkdown.ts`, tested in `src/resultsMarkdown.test.ts`)
 
 ### Key Design Decisions
 

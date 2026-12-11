@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef, type MouseEvent } from "react
 
 import { PASS_PERCENTAGE, scoreExam, type QuestionOutcome } from "./scoring";
 import { shuffleArray, shuffleOptions } from "./shuffle";
-import PrintReport from "./PrintReport";
+import { resultsToMarkdown } from "./resultsMarkdown";
 import {
   QUESTION_CATEGORIES,
   type AnswerMap,
@@ -513,7 +513,7 @@ function QuestionCard({ question, currentAnswer, onAnswer, index, total }: Quest
 
 type ReviewFilter = "all" | "wrong" | "correct" | "flagged";
 
-const PRINT_BUTTON_STYLE = {
+const COPY_BUTTON_STYLE = {
   background: "rgba(255,255,255,0.04)",
   color: "rgba(255,255,255,0.75)",
   border: "1px solid rgba(255,255,255,0.12)",
@@ -523,6 +523,59 @@ const PRINT_BUTTON_STYLE = {
   fontWeight: 600,
   cursor: "pointer",
 } as const;
+
+type CopyStatus = "idle" | "copied" | "failed";
+
+/** Copies the results as Markdown; shows the text to copy by hand when the clipboard is unavailable. */
+function CopyResultsButton({ getMarkdown }: { getMarkdown: () => string }) {
+  const [status, setStatus] = useState<CopyStatus>("idle");
+  const [text, setText] = useState("");
+
+  const copy = async () => {
+    const markdown = getMarkdown();
+    setText(markdown);
+    try {
+      await navigator.clipboard.writeText(markdown);
+      setStatus("copied");
+      window.setTimeout(() => setStatus("idle"), 2500);
+    } catch {
+      setStatus("failed");
+    }
+  };
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8 }}>
+      <button onClick={copy} style={COPY_BUTTON_STYLE} aria-live="polite">
+        {status === "copied" ? "✓ Copied to clipboard" : "📋 Copy results as Markdown"}
+      </button>
+      {status === "failed" && (
+        <textarea
+          readOnly
+          value={text}
+          aria-label="Results as Markdown"
+          onFocus={(e) => e.currentTarget.select()}
+          autoFocus
+          style={{
+            width: "min(820px, 90vw)",
+            height: 240,
+            background: "rgba(0,0,0,0.3)",
+            color: "rgba(255,255,255,0.8)",
+            border: "1px solid rgba(255,255,255,0.12)",
+            borderRadius: 8,
+            padding: 12,
+            fontFamily: "ui-monospace, monospace",
+            fontSize: 12,
+          }}
+        />
+      )}
+      {status === "failed" && (
+        <span style={{ color: "rgba(255,255,255,0.5)", fontSize: 12 }}>
+          Copying is not allowed here; select the text above and copy it with Ctrl+C.
+        </span>
+      )}
+    </div>
+  );
+}
 
 const OUTCOME_STYLE: Record<QuestionOutcome, { icon: string; tint: string; border: string }> = {
   correct: { icon: "✓", tint: "rgba(52,211,153,0.12)", border: "rgba(52,211,153,0.12)" },
@@ -564,10 +617,11 @@ function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }: R
           ? results.filter((r) => r.outcome === "correct")
           : results.filter((r) => r.isFlagged);
 
+  const getMarkdown = () => resultsToMarkdown(exam, flaggedSet);
+
   return (
     <>
       <div
-        className="no-print"
         style={{
           minHeight: "100vh",
           background: "linear-gradient(145deg, #0a0e1a 0%, #121930 50%, #0d1224 100%)",
@@ -577,9 +631,7 @@ function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }: R
       >
         <div style={{ maxWidth: 820, margin: "0 auto" }}>
           <div style={{ display: "flex", justifyContent: "flex-end" }}>
-            <button onClick={() => window.print()} style={PRINT_BUTTON_STYLE}>
-              🖨️ Print / save as PDF
-            </button>
+            <CopyResultsButton getMarkdown={getMarkdown} />
           </div>
           <div style={{ textAlign: "center", padding: "32px 24px 48px", marginBottom: 32 }}>
             <div
@@ -870,9 +922,7 @@ function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }: R
               flexWrap: "wrap",
             }}
           >
-            <button onClick={() => window.print()} style={PRINT_BUTTON_STYLE}>
-              🖨️ Print / save as PDF
-            </button>
+            <CopyResultsButton getMarkdown={getMarkdown} />
             <button
               onClick={onRetry}
               style={{
@@ -907,7 +957,6 @@ function ReviewScreen({ questions, answers, flagged, onRetry, onBackToStart }: R
           </div>
         </div>
       </div>
-      <PrintReport exam={exam} flagged={flaggedSet} />
     </>
   );
 }
@@ -1151,13 +1200,6 @@ export default function PSMExam() {
       ::-webkit-scrollbar { width: 6px; }
       ::-webkit-scrollbar-track { background: transparent; }
       ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
-      .print-only { display: none; }
-      @media print {
-        @page { margin: 14mm; }
-        html, body { background: #fff !important; }
-        .no-print { display: none !important; }
-        .print-only { display: block !important; }
-      }
     `}</style>
   );
 
